@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code et compta</title>
-<meta name="claude:search" content="Site d'exercices de programmation pour grands débutants : 40 exercices progressifs en HTML, CSS, JavaScript et PostgreSQL, sur le thème des factures et de la comptabilité. On écrit son code dans un éditeur, on voit le résultat et on clique sur Vérifier. Présenté comme un plan de métro à quatre lignes colorées dont chaque station est un exercice. Cours de code interactif, tutoriel, bac à sable.">
+<meta name="claude:search" content="Site d'exercices de programmation pour grands débutants : 40 exercices progressifs en HTML, CSS, JavaScript et PostgreSQL, plus une enquête en 10 niveaux où l'on lit du code et corrige des bugs, sur le thème des factures et de la comptabilité. On écrit son code dans un éditeur, on voit le résultat et on clique sur Vérifier. Présenté comme un plan de métro à cinq lignes colorées dont chaque station est un exercice. Cours de code interactif, tutoriel, bac à sable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,10 +13,11 @@
 --bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f2f4);--mute:light-dark(#555b63,#a4aab3);
 --panel:light-dark(#f4f4f2,#161b23);--rule:light-dark(#e2e2df,#29303b);
 --red:light-dark(#e6261f,#ff4d45);--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#1fc07a);
---ok:light-dark(#00874c,#1fc07a);--ko:light-dark(#d1221b,#ff6a63);
+--violet:light-dark(#7b3fe4,#a483ff);--ok:light-dark(#00874c,#1fc07a);--ko:light-dark(#d1221b,#ff6a63);
 --code-bg:#12161d;--code-ink:#e8eaee;--c:var(--red);--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
@@ -129,6 +130,23 @@ button{font:inherit;cursor:pointer}
 .res li.n i{background:var(--ko)}
 .res .btn{margin-top:12px}
 
+.readbox h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.num{background:var(--code-bg);color:var(--code-ink);padding:12px 14px 12px 0;border-radius:10px;font-size:14.5px;line-height:1.6;counter-reset:l}
+.num span{display:block;counter-increment:l;white-space:pre}
+.num span::before{content:counter(l);display:inline-block;width:2.6em;padding-right:12px;text-align:right;color:#6b7380}
+.rdata{margin-top:12px;overflow-x:auto}
+.rdata table{border-collapse:collapse;font-size:14px;width:100%}
+.rdata caption{text-align:left;font-weight:800;padding-bottom:4px}
+.rdata th,.rdata td{padding:4px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.q{display:block;font-weight:700;font-size:17px;margin:16px 0 8px}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap}
+#answer{flex:1 1 200px;min-height:44px;font:16px Figtree,system-ui,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);color:var(--ink)}
+#answer:focus-visible{outline:none;border-color:var(--c)}
+.carnet{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:14px;color:var(--mute);font-weight:600}
+.carnet b{width:32px;height:38px;display:grid;place-items:center;border-radius:8px;border:2px dashed var(--rule);color:var(--ink);font:800 18px "JetBrains Mono",monospace;background:var(--bg)}
+.carnet b.f{border:2px solid var(--c);background:var(--c);color:var(--on)}
+.secret{margin-top:10px;font-size:18px}
+.secret b{font:800 22px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--c)}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer p{margin:0}
@@ -141,14 +159,14 @@ footer p{margin:0}
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor" stroke-width="5"/><rect x="0" y="13" width="34" height="8" rx="2" fill="var(--red)"/></svg>
     Code et compta
   </a>
-  <div class="prog"><span><b id="pDone">0</b> / 40 réussis</span><span class="pbar" id="pBar"></span></div>
+  <div class="prog"><span><b id="pDone">0</b> / <span id="pTot">50</span> réussis</span><span class="pbar" id="pBar"></span></div>
 </header>
 
 <section class="band hero">
   <div class="wrap">
     <div>
       <h1>Apprends à coder avec de vraies factures</h1>
-      <p><b>40 exercices sur quatre lignes : HTML, CSS, JavaScript et PostgreSQL.</b> Chaque ligne compte 10 stations, de la toute première balise jusqu'au défi final. Écris ton code, clique sur Vérifier, et la station s'allume.</p>
+      <p><b>40 exercices sur quatre lignes : HTML, CSS, JavaScript et PostgreSQL. Et une enquête en 10 niveaux pour lire du code et chasser les bugs.</b> Écris ton code, clique sur Vérifier, et la station s'allume.</p>
       <div class="cta">
         <button class="btn main" id="go">Commencer</button>
         <span class="small">Dès 15 ans, rien à installer.</span>
@@ -166,6 +184,7 @@ footer p{margin:0}
     <div class="ex">
       <div>
         <div class="meta" id="meta"></div>
+        <div class="carnet" id="carnet" hidden></div>
         <h2 id="title">Chargement…</h2>
         <p class="ctx" id="ctx"></p>
         <div class="box mission"><h3>Ta mission</h3><ol id="todo"></ol></div>
@@ -181,11 +200,18 @@ footer p{margin:0}
 
       <div>
         <details class="fixed" id="fixedWrap" hidden><summary id="fixedLab">Le HTML de la page (déjà écrit)</summary><pre id="fixed"></pre></details>
-        <div class="editor">
+        <div class="box readbox" id="readBox" hidden style="margin-top:0">
+          <h3><span>Le code à lire</span><span class="small" id="readLang"></span></h3>
+          <pre class="num" id="readCode"></pre>
+          <div class="rdata" id="readData"></div>
+          <label for="answer" class="q" id="qLab"></label>
+          <div class="ansrow"><input id="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Ta réponse"><button class="btn c" id="bAns">Vérifier</button></div>
+        </div>
+        <div class="editor" id="edWrap">
           <div class="ebar"><span>Ton code <b id="lang">HTML</b></span><span>Ctrl + Entrée pour exécuter</span></div>
           <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code"></textarea>
         </div>
-        <div class="acts">
+        <div class="acts" id="acts">
           <button class="btn" id="bRun">Exécuter</button>
           <button class="btn c" id="bCheck">Vérifier</button>
           <button class="btn ghost" id="bReset">Recommencer</button>
@@ -636,12 +662,116 @@ const SQL = [
  hint:`Pars de la requête de la station 9, ajoute <code>WHERE</code>, puis <code>GROUP BY fournisseurs.nom</code> et <code>HAVING SUM(…) &gt; 1000</code>.`}
 ];
 
+/* ---------- enquête : lire du code et chasser les bugs ---------- */
+const RD = [['F-2026-001','120.00','true'],['F-2026-002','850.00','true'],['F-2026-003','64.50','false'],['F-2026-004','1490.00','false'],['F-2026-005','320.00','true'],['F-2026-006','45.90','false'],['F-2026-007','1200.00','false'],['F-2026-008','38.00','true'],['F-2026-009','260.00','false'],['F-2026-010','575.00','false']];
+const QUEST = [
+{n:'Commentaire', title:'Le message caché', kind:'read', lang:'HTML', clue:'T',
+ ctx:`Panique chez Studio Kiwi : le coffre de la trésorerie est verrouillé, et Max, le développeur, est parti en vacances sans donner le mot de passe. Il a seulement laissé un mot : « Le mot de passe est caché dans mon code. Chaque bug corrigé vous donnera une lettre. » À toi de mener l'enquête !`,
+ todo:[`Lis le code HTML ci-contre, ligne par ligne.`,`Une ligne est écrite dans le code mais ne s'affiche pas sur la page. Quel montant contient-elle ?`],
+ learn:`<p>En HTML, tout ce qui est entre <code>&lt;!--</code> et <code>--&gt;</code> est un <b>commentaire</b> : le navigateur l'ignore. Les développeurs s'en servent pour laisser des notes… ou pour cacher une ligne sans l'effacer.</p>`,
+ code:`<h1>Facture F-2026-042</h1>\n<p>Fournisseur : <strong>Imprim'Express</strong></p>\n<p>Montant HT : 480 €</p>\n<!-- <p>Remise accordée : 50 €</p> -->\n<p>À payer avant le 30 avril.</p>`,
+ q:'Quel montant (en euros) ne sera pas affiché sur la page ?', ans:['50'],
+ hint:`Cherche la ligne qui commence par <code>&lt;!--</code>.`,
+ sol:`Réponse : 50\n\nLa ligne 4 est entourée de <!-- et -->.\nC'est un commentaire : la remise de 50 € n'apparaît pas sur la page.`},
+
+{n:'Balises', title:'Le bon de commande cassé', kind:'fix', lang:'html', clue:'R',
+ ctx:`Première lettre trouvée ! Le mot suivant de Max : « Mon bon de commande s'affiche n'importe comment. Trois balises sont mal écrites. »`,
+ todo:[`Regarde l'aperçu : tout le texte est énorme, la liste est bizarre et le lien ne marche pas.`,`Trouve et corrige les <b>3 erreurs</b> dans le code.`,`Le titre doit contenir seulement « Bon de commande n°BC-118 ».`],
+ learn:`<p>Chaque balise ouverte doit être fermée par la <b>même</b> balise avec un slash : <code>&lt;h1&gt;…&lt;/h1&gt;</code>, <code>&lt;ul&gt;…&lt;/ul&gt;</code>. La valeur d'un attribut s'écrit entre deux guillemets : <code>href="…"</code>. Si un seul guillemet ou un seul slash manque, le navigateur se perd.</p>`,
+ ex:`<h2>Titre</h2>\n<a href="https://example.com">Un lien</a>`,
+ start:`<h1>Bon de commande n°BC-118</h2>\n<p>Commandé par : Studio Kiwi</p>\n<ul>\n  <li>500 enveloppes</li>\n  <li>2 cartouches d'encre</li>\n  <li>1 agrafeuse</li>\n<ul>\n<p>Commander sur le <a href="https://example.com>site du fournisseur</a>.</p>`,
+ sol:`<h1>Bon de commande n°BC-118</h1>\n<p>Commandé par : Studio Kiwi</p>\n<ul>\n  <li>500 enveloppes</li>\n  <li>2 cartouches d'encre</li>\n  <li>1 agrafeuse</li>\n</ul>\n<p>Commander sur le <a href="https://example.com">site du fournisseur</a>.</p>`,
+ hint:`Compare chaque balise ouvrante à sa balise fermante : <code>h1</code> et <code>h2</code>, ce n'est pas pareil. Regarde aussi la fin de la liste, et compte les guillemets du lien.`,
+ check:c=>[[()=>norm(c.$('h1').textContent)===norm('Bon de commande n°BC-118'),'Le titre contient seulement « Bon de commande n°BC-118 »'],[()=>c.$$('ul').length===1&&c.$$('ul li').length===3,'La liste est bien fermée et contient 3 articles'],[()=>c.$('a[href="https://example.com"]'),'Le lien va bien vers https://example.com'],[()=>/site du fournisseur/i.test(c.$('a').textContent),'Le texte du lien est « site du fournisseur »']]},
+
+{n:'Priorité', title:'De quelle couleur ?', kind:'read', lang:'CSS', clue:'E',
+ ctx:`Deux lettres ! Max a laissé une devinette : « Trois règles CSS se disputent la couleur du total. Une seule gagne. Laquelle ? »`,
+ todo:[`Lis le code ci-contre.`,`Trouve de quelle couleur s'affiche « Total : 1 250 € ».`],
+ learn:`<p>Quand plusieurs règles CSS visent le même élément, c'est la plus <b>précise</b> qui gagne, peu importe l'ordre : un <code>#id</code> est plus précis qu'une <code>.classe</code>, qui est plus précise qu'un nom de balise comme <code>p</code>.</p>`,
+ code:`<p class="montant" id="total">Total : 1 250 €</p>\n\n<style>\n  p        { color: green; }\n  .montant { color: blue; }\n  #total   { color: red; }\n</style>`,
+ q:'De quelle couleur s’affiche le total ? (en français)', ans:['rouge','red','en rouge'],
+ hint:`Le paragraphe a une balise <code>p</code>, une classe <code>montant</code> et un id <code>total</code>. Lequel des trois est le plus précis ?`,
+ sol:`Réponse : rouge\n\nLe sélecteur #total vise un id : c'est le plus précis des trois.\nIl gagne contre .montant (une classe) et p (une balise).`},
+
+{n:'CSS cassé', title:'L’alerte qui ne s’affiche pas', kind:'fix', lang:'css', clue:'S',
+ ctx:`« La relance de paiement devait être bien visible : texte blanc, fond rouge, en gras. Mais rien ne marche ! » Le CSS de Max contient <b>3 erreurs</b>.`,
+ todo:[`Le paragraphe d'alerte doit avoir un texte blanc, un fond rouge, du gras et 12px d'espace intérieur.`,`Trouve les 3 erreurs dans le CSS et corrige-les.`,`Le deuxième paragraphe ne doit pas changer.`],
+ learn:`<p>Le CSS ne prévient pas quand il y a une erreur : il <b>ignore</b> simplement ce qu'il ne comprend pas. Vérifie trois choses : le sélecteur correspond-il exactement à la classe du HTML ? Les propriétés sont-elles en anglais et bien écrites ? Chaque ligne finit-elle par un point-virgule ?</p>`,
+ ex:`.info {\n  color: navy;\n  background-color: lightblue;\n}`,
+ h:`<h1>Relance de paiement</h1>\n<p class="alerte">Facture F-2026-007 : en retard de 30 jours</p>\n<p>Merci de régulariser rapidement.</p>`,
+ start:`body {\n  font-family: Arial, sans-serif;\n}\n\n.alert {\n  colour: white;\n  background-color: #e6261f\n  font-weight: bold;\n  padding: 12px;\n}`,
+ sol:`body {\n  font-family: Arial, sans-serif;\n}\n\n.alerte {\n  color: white;\n  background-color: #e6261f;\n  font-weight: bold;\n  padding: 12px;\n}`,
+ hint:`Compare le nom de la classe dans le HTML (<code>alerte</code>) et dans le CSS. En CSS, couleur se dit <code>color</code> (sans « u »). Une ligne n'a pas son point-virgule.`,
+ check:c=>{const a=()=>c.cs(c.$('.alerte'));return[[()=>{const k=rgb(a().color);return k[0]>230&&k[1]>230&&k[2]>230},'Le texte de l’alerte est blanc'],[()=>{const k=rgb(a().backgroundColor);return k[0]>180&&k[1]<90&&k[2]<90},'Le fond de l’alerte est rouge'],[()=>+a().fontWeight>=600,'L’alerte est en gras'],[()=>px(a().paddingTop)===12,'L’alerte a 12px d’espace intérieur'],[()=>c.cs(c.$$('p')[1]).backgroundColor==='rgba(0, 0, 0, 0)','Le deuxième paragraphe n’a pas changé']]}},
+
+{n:'Boucle', title:'Le compte est bon ?', kind:'read', lang:'JavaScript', clue:'O',
+ ctx:`Quatre lettres ! Max a écrit un petit programme qui additionne certaines factures. Il demande : « Qu'affiche la console ? » Pas le droit de l'exécuter : il faut le lire comme un détective.`,
+ todo:[`Lis le programme ligne par ligne, comme si tu étais l'ordinateur.`,`Note la valeur de <code>total</code> à chaque tour de boucle.`],
+ learn:`<p>La boucle <code>for (const m of montants)</code> prend chaque nombre de la liste, l'un après l'autre. Le bloc <code>if</code> n'est exécuté que si la condition est vraie. Astuce de détective : fais un petit tableau sur une feuille avec la valeur de chaque variable à chaque tour.</p>`,
+ code:`let total = 0;\nconst montants = [100, 250, 50, 80];\n\nfor (const m of montants) {\n  if (m > 80) {\n    total = total + m;\n  }\n}\n\nconsole.log(total);`,
+ q:'Quel nombre s’affiche dans la console ?', ans:['350'],
+ hint:`Seuls les montants <b>strictement</b> plus grands que 80 sont ajoutés. 80 n'est pas plus grand que 80.`,
+ sol:`Réponse : 350\n\n100 > 80 → total = 100\n250 > 80 → total = 350\n50 > 80 ? non → on ne fait rien\n80 > 80 ? non (80 n'est pas strictement plus grand)\nLa console affiche 350.`},
+
+{n:'Fonction', title:'La TVA qui déraille', kind:'fix', lang:'js', clue:'R',
+ ctx:`« Ma fonction qui calcule le TTC affiche n'importe quoi, quand elle ne plante pas carrément. » Il y a <b>2 bugs</b> dans le code de Max.`,
+ todo:[`Clique sur Exécuter et lis le message d'erreur dans la console.`,`Corrige les 2 bugs pour que <code>calculerTTC(100)</code> renvoie 120 et <code>calculerTTC(250)</code> renvoie 300.`],
+ learn:`<p>Quand JavaScript dit <code>… is not defined</code>, il ne trouve pas ce nom : souvent une faute de frappe. Attention aussi aux guillemets : <code>"tva"</code> est un <b>texte</b> (les 3 lettres t, v, a), alors que <code>tva</code> sans guillemets est la <b>variable</b>. Et un nombre + un texte donne… un texte collé : <code>100 + "tva"</code> vaut <code>"100tva"</code>.</p>`,
+ ex:`const prix = 10;\nconsole.log(prix + 5);     // 15\nconsole.log(prix + "5");   // "105"`,
+ start:`function calculerTCC(montantHT) {\n  const tva = montantHT * 20 / 100;\n  return montantHT + "tva";\n}\n\nconsole.log(calculerTTC(100)); // doit afficher 120\nconsole.log(calculerTTC(250)); // doit afficher 300`,
+ sol:`function calculerTTC(montantHT) {\n  const tva = montantHT * 20 / 100;\n  return montantHT + tva;\n}\n\nconsole.log(calculerTTC(100)); // doit afficher 120\nconsole.log(calculerTTC(250)); // doit afficher 300`,
+ hint:`Compare le nom de la fonction à la ligne 1 et le nom utilisé dans les <code>console.log</code>. Puis regarde ce que renvoie <code>return</code>.`,
+ check:c=>[[()=>fn(c,'calculerTTC'),'La fonction s’appelle bien calculerTTC'],[()=>c.w.calculerTTC(100)===120,'calculerTTC(100) renvoie le nombre 120'],[()=>c.w.calculerTTC(250)===300,'calculerTTC(250) renvoie le nombre 300'],[()=>c.logs.includes('120')&&c.logs.includes('300'),'La console affiche 120 puis 300']]},
+
+{n:'Requête', title:'La facture suspecte', kind:'read', lang:'SQL', clue:'E',
+ ctx:`Six lettres ! Max a laissé une requête SQL dans un coin : « Elle donne le numéro de la facture à vérifier en premier. » Lis-la, puis cherche la réponse dans la table.`,
+ todo:[`Lis la requête et comprends chaque ligne.`,`Applique-la toi-même à la table <code>factures</code> affichée sous le code.`],
+ learn:`<p>Lis une requête dans l'ordre où PostgreSQL l'exécute : d'abord <code>FROM</code> (la table), puis <code>WHERE</code> (on garde certaines lignes), puis <code>ORDER BY</code> (on trie), puis <code>LIMIT</code> (on garde les premières), et enfin <code>SELECT</code> (les colonnes affichées).</p>`,
+ code:`SELECT numero\nFROM factures\nWHERE payee = false AND montant_ht < 500\nORDER BY montant_ht DESC\nLIMIT 1;`,
+ data:RD,
+ q:'Quel numéro de facture renvoie cette requête ?', ans:['F-2026-009','2026-009','009','9'],
+ hint:`Barre d'abord les factures payées (<code>true</code>), puis celles de 500 € ou plus. Parmi celles qui restent, laquelle a le plus gros montant ?`,
+ sol:`Réponse : F-2026-009\n\nNon payées : 003, 004, 006, 007, 009, 010.\nDe moins de 500 € : 003 (64,50), 006 (45,90), 009 (260,00).\nTriées du plus grand au plus petit, la première est F-2026-009.`},
+
+{n:'Jointure', title:'Les totaux impossibles', kind:'fix', lang:'sql', clue:'R',
+ ctx:`« Ma requête devait donner le total dépensé chez chaque fournisseur. Elle ne renvoie qu'une ligne vide, et en plus j'ai mélangé les colonnes de la jointure ! » Il y a <b>2 bugs</b>.`,
+ todo:[`La requête doit afficher, pour chaque fournisseur, son <code>nom</code> et le total de ses <code>montant_ht</code> (colonne <code>total_ht</code>), triés par nom.`,`Corrige la condition de la jointure.`,`Ajoute ce qui manque pour avoir un total <b>par</b> fournisseur.`],
+ learn:`<p>Une jointure relie deux tables grâce à la colonne qui les connecte : ici, <code>factures.fournisseur_id</code> contient l'<code>id</code> du fournisseur. Et dès qu'on utilise <code>SUM</code> ou <code>COUNT</code> avec une autre colonne, il faut un <code>GROUP BY</code> sur cette colonne.</p>`,
+ ex:`SELECT classes.nom, COUNT(*) AS nb\nFROM eleves\nJOIN classes ON eleves.classe_id = classes.id\nGROUP BY classes.nom;`,
+ start:`SELECT fournisseurs.nom, SUM(factures.montant_ht) AS total_ht\nFROM factures\nJOIN fournisseurs ON factures.id = fournisseurs.id\nORDER BY fournisseurs.nom;`,
+ sol:`SELECT fournisseurs.nom, SUM(factures.montant_ht) AS total_ht\nFROM factures\nJOIN fournisseurs ON factures.fournisseur_id = fournisseurs.id\nGROUP BY fournisseurs.nom\nORDER BY fournisseurs.nom;`, ord:true,
+ hint:`<code>factures.id</code> est le numéro de la facture, pas celui du fournisseur. Ensuite, ajoute <code>GROUP BY fournisseurs.nom</code> avant <code>ORDER BY</code>.`},
+
+{n:'Enchaînement', title:'La chaîne de fonctions', kind:'read', lang:'JavaScript', clue:'I',
+ ctx:`Huit lettres ! L'avant-dernière énigme de Max enchaîne trois fonctions de tableau à la suite. « Qu'affiche la console ? »`,
+ todo:[`Lis le code et suis le tableau à chaque étape : <code>filter</code>, puis <code>map</code>, puis <code>reduce</code>.`,`Écris le nombre affiché.`],
+ learn:`<p><code>filter</code> garde certains éléments, <code>map</code> transforme chaque élément, et <code>reduce</code> combine tous les éléments en une seule valeur. Ici, <code>reduce((somme, x) =&gt; somme + x, 0)</code> part de 0 et additionne tout. <code>!f.payee</code> veut dire « f n'est pas payée ».</p>`,
+ code:`const factures = [\n  { num: "A", montant: 120, payee: true },\n  { num: "B", montant: 80,  payee: false },\n  { num: "C", montant: 300, payee: false },\n  { num: "D", montant: 45,  payee: false }\n];\n\nconst resultat = factures\n  .filter(f => !f.payee)\n  .map(f => f.montant * 2)\n  .reduce((somme, x) => somme + x, 0);\n\nconsole.log(resultat);`,
+ q:'Quel nombre s’affiche dans la console ?', ans:['850'],
+ hint:`Après <code>filter</code>, il reste B, C et D. Après <code>map</code>, chaque montant est doublé.`,
+ sol:`Réponse : 850\n\nfilter → B (80), C (300), D (45) : A est payée, on l'enlève.\nmap → 160, 600, 90 (chaque montant × 2).\nreduce → 0 + 160 + 600 + 90 = 850.`},
+
+{n:'Défi final', title:'Défi final : le rapprochement', kind:'fix', lang:'js', clue:'E',
+ ctx:`Dernière lettre ! La fonction la plus importante de Max compare les factures aux paiements reçus pour savoir combien Studio Kiwi doit encore. Elle contient <b>3 bugs</b>. Corrige-les et le coffre s'ouvrira.`,
+ todo:[`<code>resteAPayer(factures, paiements)</code> renvoie la somme qu'il reste à payer sur toutes les factures.`,`Pour chaque facture : reste = montant de la facture − total des paiements qui ont le <b>même numéro</b>.`,`Une facture payée en trop compte pour 0 (jamais de reste négatif).`,`Avec les données du code, le résultat doit être 50.`],
+ learn:`<p>Trois pièges classiques : <code>=</code> <b>donne</b> une valeur alors que <code>===</code> <b>compare</b> deux valeurs. Une boucle <code>for (let i = 0; i &lt; liste.length; i++)</code> s'arrête <b>avant</b> la longueur : le dernier élément est à <code>liste.length - 1</code>. Enfin <code>Math.max(0, x)</code> renvoie le plus grand des deux (donc jamais moins de 0), alors que <code>Math.min</code> renvoie le plus petit.</p>`,
+ ex:`const notes = [12, 8];\nfor (let i = 0; i < notes.length; i++) {\n  if (notes[i] === 12) console.log("Bravo");\n}\nconsole.log(Math.max(0, -5)); // 0`,
+ start:`function resteAPayer(factures, paiements) {\n  let reste = 0;\n  for (let i = 0; i <= factures.length; i++) {\n    const f = factures[i];\n    let paye = 0;\n    for (const p of paiements) {\n      if (p.numero = f.numero) {\n        paye += p.montant;\n      }\n    }\n    reste += Math.min(0, f.montant - paye);\n  }\n  return reste;\n}\n\nconst factures = [\n  { numero: "F-101", montant: 200 },\n  { numero: "F-102", montant: 150 },\n  { numero: "F-103", montant: 80 }\n];\nconst paiements = [\n  { numero: "F-101", montant: 200 },\n  { numero: "F-102", montant: 100 },\n  { numero: "F-103", montant: 100 }\n];\n\nconsole.log(resteAPayer(factures, paiements)); // doit afficher 50`,
+ sol:`function resteAPayer(factures, paiements) {\n  let reste = 0;\n  for (let i = 0; i < factures.length; i++) {\n    const f = factures[i];\n    let paye = 0;\n    for (const p of paiements) {\n      if (p.numero === f.numero) {\n        paye += p.montant;\n      }\n    }\n    reste += Math.max(0, f.montant - paye);\n  }\n  return reste;\n}\n\nconst factures = [\n  { numero: "F-101", montant: 200 },\n  { numero: "F-102", montant: 150 },\n  { numero: "F-103", montant: 80 }\n];\nconst paiements = [\n  { numero: "F-101", montant: 200 },\n  { numero: "F-102", montant: 100 },\n  { numero: "F-103", montant: 100 }\n];\n\nconsole.log(resteAPayer(factures, paiements)); // doit afficher 50`,
+ hint:`Regarde la ligne 3 (la boucle va un tour trop loin), la ligne 7 (on compare ou on donne une valeur ?) et la ligne 11 (min ou max ?).`,
+ check:c=>{const F=()=>[{numero:'A',montant:100},{numero:'B',montant:40}];return[[()=>fn(c,'resteAPayer'),'La fonction resteAPayer existe'],[()=>c.w.resteAPayer([{numero:'F-101',montant:200},{numero:'F-102',montant:150},{numero:'F-103',montant:80}],[{numero:'F-101',montant:200},{numero:'F-102',montant:100},{numero:'F-103',montant:100}])===50,'Avec les données de Studio Kiwi, il reste 50 € à payer'],[()=>c.w.resteAPayer(F(),[{numero:'A',montant:30},{numero:'A',montant:20}])===90,'Les paiements sont comptés seulement sur la bonne facture'],[()=>c.w.resteAPayer(F(),[{numero:'A',montant:150},{numero:'B',montant:40}])===0,'Une facture payée en trop compte pour 0'],[()=>c.w.resteAPayer([],[])===0,'Sans facture, il reste 0']]}}
+];
+QUEST.forEach(e => { if (e.kind === 'read') e.mode = 'read'; else e.mode = e.lang });
+const SECRET = QUEST.map(e => e.clue).join('');
+
 const LINES = [
   {k:'html', name:'HTML', col:'--red', on:'#fff', mode:'html', list:HTML},
   {k:'css', name:'CSS', col:'--blue', on:'#fff', mode:'css', list:CSS},
   {k:'js', name:'JavaScript', col:'--amber', on:'#111', mode:'js', list:JS},
-  {k:'sql', name:'PostgreSQL', col:'--green', on:'#fff', mode:'sql', list:SQL}
+  {k:'sql', name:'PostgreSQL', col:'--green', on:'#fff', mode:'sql', list:SQL},
+  {k:'quest', name:'Enquête', col:'--violet', on:'#fff', mode:'quest', list:QUEST}
 ];
+const M = e => e.mode || e.L.mode;
 LINES.forEach(L => L.list.forEach((e,i) => { e.id = L.k+'-'+(i+1); e.i = i; e.L = L }));
 const ALL = LINES.flatMap(L => L.list);
 const byId = id => ALL.find(e => e.id === id);
@@ -650,7 +780,7 @@ const byId = id => ALL.find(e => e.id === id);
 let done = new Set(store.get('cc:done', []));
 let cur = null;
 const draftKey = id => 'cc:code:'+id;
-const getCode = e => store.get(draftKey(e.id), e.start);
+const getCode = e => e.mode === 'read' ? '' : store.get(draftKey(e.id), e.start);
 
 /* ---------- elements ---------- */
 const E = id => document.getElementById(id);
@@ -679,8 +809,9 @@ function drawMap(){
         + `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${ok?L.on:'var(--ink)'}">${i+1}</text></g>`;
     });
   });
-  svg.setAttribute('height', top + 3*rowH + 50);
-  svg.style.height = (top + 3*rowH + 50) + 'px';
+  const H = top + (LINES.length-1)*rowH + 50;
+  svg.setAttribute('height', H);
+  svg.style.height = H + 'px';
   svg.innerHTML = s;
 }
 svg.addEventListener('click', ev => { const g = ev.target.closest('.st'); if (g) { open(g.dataset.id); scrollWork() } });
@@ -690,8 +821,9 @@ const mapObs = new ResizeObserver(drawMap); mapObs.observe(svg);
 
 /* ---------- progress ---------- */
 function drawProgress(){
-  E('pDone').textContent = done.size;
-  E('pBar').innerHTML = LINES.map(L => `<i style="width:${L.list.filter(e=>done.has(e.id)).length*2.5}%;background:var(${L.col})"></i>`).join('');
+  E('pDone').textContent = done.size; E('pTot').textContent = ALL.length;
+  drawCarnet();
+  E('pBar').innerHTML = LINES.map(L => `<i style="width:${L.list.filter(e=>done.has(e.id)).length*100/ALL.length}%;background:var(${L.col})"></i>`).join('');
   E('tabs').innerHTML = LINES.map(L => `<button class="tab" style="--lc:var(${L.col});--lon:${L.on}" data-k="${L.k}" aria-pressed="${cur&&cur.L===L}"><span class="dot"></span>${L.name}<span class="n">${L.list.filter(e=>done.has(e.id)).length}/10</span></button>`).join('');
   if (cur) E('strip').innerHTML = cur.L.list.map((e,i) => `<button class="sb${done.has(e.id)?' done':''}" data-id="${e.id}" aria-current="${e===cur}" title="${i+1}. ${esc(e.title)}" aria-label="Station ${i+1} : ${esc(e.title)}${done.has(e.id)?' (réussi)':''}">${i+1}</button>`).join('');
   drawMap();
@@ -700,36 +832,45 @@ E('tabs').addEventListener('click', ev => { const b = ev.target.closest('.tab');
 E('strip').addEventListener('click', ev => { const b = ev.target.closest('.sb'); if (b) open(b.dataset.id) });
 
 /* ---------- open exercise ---------- */
-function renderMeta(){ const e = cur; E('meta').innerHTML = `<span class="chip">${e.L.name} · station ${e.i+1}</span><span class="chip lv">${LV[e.i]}</span>${done.has(e.id)?'<span>Réussi</span>':''}` }
+function drawCarnet(){ const q = cur && cur.L.k === 'quest'; E('carnet').hidden = !q; if (q) E('carnet').innerHTML = `<span>Mot de passe du coffre :</span>${QUEST.map(x => `<b class="${done.has(x.id)?'f':''}">${done.has(x.id) ? x.clue : ''}</b>`).join('')}` }
+function renderMeta(){ const e = cur; E('meta').innerHTML = `<span class="chip">${e.L.name} · ${e.L.k === 'quest' ? 'niveau' : 'station'} ${e.i+1}</span>${e.L.k === 'quest' ? `<span class="chip lv">${e.kind === 'read' ? 'Lire le code' : 'Corriger les bugs'}</span>` : ''}<span class="chip lv">${LV[e.i]}</span>${done.has(e.id)?'<span>Réussi</span>':''}` }
 function open(id, keepCode){
   const e = byId(id); if (!e) return;
   cur = e;
-  const L = e.L, root = E('atelier');
+  const L = e.L, root = E('atelier'), m = M(e), rd = m === 'read';
   root.style.setProperty('--c', `var(${L.col})`); root.style.setProperty('--on', L.on);
   renderMeta();
   E('title').textContent = e.title;
   E('ctx').innerHTML = e.ctx;
   E('todo').innerHTML = e.todo.map(t => `<li>${t}</li>`).join('');
-  E('learn').innerHTML = e.learn + `<pre>${esc(e.ex)}</pre>`;
+  E('learn').innerHTML = e.learn + (e.ex ? `<pre>${esc(e.ex)}</pre>` : '');
   E('hint').innerHTML = e.hint;
   E('sol').textContent = e.sol;
   E('hintBox').classList.remove('on'); E('solBox').classList.remove('on');
-  E('schema').hidden = L.mode !== 'sql';
-  if (L.mode === 'sql') E('schema').innerHTML = SCHEMA_HTML;
-  E('lang').textContent = {html:'HTML',css:'CSS',js:'JavaScript',sql:'SQL'}[L.mode];
-  const fx = L.mode === 'css' || (L.mode === 'js' && e.h);
+  E('schema').hidden = m !== 'sql';
+  if (m === 'sql') E('schema').innerHTML = SCHEMA_HTML;
+  E('lang').textContent = {html:'HTML',css:'CSS',js:'JavaScript',sql:'SQL'}[m];
+  const fx = m === 'css' || (m === 'js' && e.h);
   E('fixedWrap').hidden = !fx;
   if (fx) { E('fixed').textContent = e.h; E('fixedLab').textContent = 'Le HTML de la page (déjà écrit, tu ne le modifies pas)' }
   if (!keepCode) code.value = getCode(e);
-  E('outWeb').hidden = !(L.mode === 'html' || L.mode === 'css' || (L.mode === 'js' && e.h));
+  E('outWeb').hidden = !(m === 'html' || m === 'css' || (m === 'js' && e.h));
   E('outLab').textContent = 'Aperçu';
-  E('outCons').hidden = L.mode !== 'js';
-  E('outSql').hidden = L.mode !== 'sql';
+  E('outCons').hidden = m !== 'js';
+  E('outSql').hidden = m !== 'sql';
+  E('readBox').hidden = !rd; E('edWrap').hidden = rd; E('acts').hidden = rd; E('bUseSol').hidden = rd;
+  if (rd) {
+    E('readLang').textContent = e.lang;
+    E('readCode').innerHTML = e.code.split('\n').map(l => `<span>${esc(l) || ' '}</span>`).join('');
+    E('readData').innerHTML = e.data ? `<table><caption>La table factures</caption><thead><tr><th>numero</th><th>montant_ht</th><th>payee</th></tr></thead><tbody>${e.data.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    E('qLab').textContent = e.q;
+    E('answer').value = store.get(draftKey(e.id), '');
+  }
   res.innerHTML = '';
   if (location.hash !== '#'+id) history.replaceState(null, '', '#'+id);
   drawProgress();
-  if (L.mode === 'sql') { sqlOut.innerHTML = ''; ensureDb().then(() => run(false)).catch(()=>{}) }
-  else run(false);
+  if (m === 'sql') { sqlOut.innerHTML = ''; ensureDb().then(() => run(false)).catch(()=>{}) }
+  else if (!rd) run(false);
 }
 
 /* ---------- runners ---------- */
@@ -749,7 +890,7 @@ function jsErr(m){
   return m;
 }
 async function runWeb(){
-  const e = cur, m = e.L.mode, src = code.value;
+  const e = cur, m = M(e), src = code.value;
   let doc, lineOff = 0;
   if (m === 'html') doc = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>${BASE_HTML}</style><body>${src}${GUARD}`;
   else if (m === 'css') doc = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>${src}</style><body>${e.h}${GUARD}`;
@@ -776,7 +917,7 @@ let dbP = null, db = null, snap = null, P = null;
 const PGM = 'https://cdn.jsdelivr.net/npm/pg-mem@3.0.14/+esm', AST = 'https://cdn.jsdelivr.net/npm/pgsql-ast-parser@12.0.2/+esm';
 function ensureDb(){
   if (dbP) return dbP;
-  if (cur && cur.L.mode === 'sql') sqlOut.innerHTML = `<div class="load">Chargement de la base de données…</div>`;
+  if (cur && M(cur) === 'sql') sqlOut.innerHTML = `<div class="load">Chargement de la base de données…</div>`;
   dbP = (async () => {
     const [M, A] = await Promise.all([import(PGM), import(AST)]);
     P = A;
@@ -791,7 +932,7 @@ function ensureDb(){
     db = d;
     return d;
   })();
-  dbP.catch(err => { dbP = null; if (cur && cur.L.mode === 'sql') sqlOut.innerHTML = `<div class="msg err">La base de données n'a pas pu démarrer (${esc(err.message||err)}). Recharge la page pour réessayer.</div>` });
+  dbP.catch(err => { dbP = null; if (cur && M(cur) === 'sql') sqlOut.innerHTML = `<div class="msg err">La base de données n'a pas pu démarrer (${esc(err.message||err)}). Recharge la page pour réessayer.</div>` });
   return dbP;
 }
 /* pg-mem ne connaît pas HAVING : on réécrit la requête en sous-requête équivalente */
@@ -884,22 +1025,32 @@ async function checkSql(){
 /* ---------- run & check ---------- */
 async function run(isCheck){
   const e = cur; if (!e) return;
-  if (e.L.mode === 'sql') return isCheck ? checkSql() : runSql();
+  if (M(e) === 'read') {
+    const cl = x => nosp(x).replace(/[€"'«».!]/g, '');
+    const a = E('answer').value;
+    if (!cl(a)) return [[false, 'Écris ta réponse dans la case']];
+    const ok = e.ans.some(x => cl(x) === cl(a));
+    return [[ok, ok ? 'Bonne réponse !' : 'Ce n’est pas la bonne réponse : relis le code ligne par ligne, ou demande un indice.']];
+  }
+  if (M(e) === 'sql') return isCheck ? checkSql() : runSql();
   const c = await runWeb();
   if (!isCheck) return;
   c.$ = s => c.d.querySelector(s); c.$$ = s => [...c.d.querySelectorAll(s)]; c.cs = el => c.w.getComputedStyle(el);
   const out = e.check(c).map(([f, msg]) => { let ok = false; try { ok = !!f() } catch (x) {} return [ok, msg] });
-  if (e.L.mode === 'js' && c.errs.length) out.unshift([false, 'Ton code s’exécute sans erreur']);
+  if (M(e) === 'js' && c.errs.length) out.unshift([false, 'Ton code s’exécute sans erreur']);
   return out;
 }
 async function doCheck(){
-  const b = E('bCheck'); b.disabled = true;
+  const b = E(M(cur) === 'read' ? 'bAns' : 'bCheck'); b.disabled = true;
   try {
     const list = await run(true) || [];
     const win = list.length && list.every(x => x[0]);
     const e = cur, nx = e.L.list[e.i+1];
     if (win) { done.add(e.id); store.set('cc:done', [...done]) }
-    res.innerHTML = `<div class="res${win?' win':''}"><h3>${win ? (nx ? 'Bravo, station réussie !' : `Bravo, tu as terminé la ligne ${e.L.name} !`) : 'Presque… regarde ce qui manque'}</h3><ul>${list.map(([ok,m]) => `<li class="${ok?'y':'n'}"><i>${ok?'✓':'✗'}</i><span>${m}</span></li>`).join('')}</ul>${win ? (nx ? `<button class="btn c" id="bNext">Station suivante : ${esc(nx.title)}</button>` : nextLineBtn(e)) : ''}</div>`;
+    const q = e.L.k === 'quest', all = QUEST.every(x => done.has(x.id));
+    const head = win ? (q ? `Indice trouvé : la lettre « ${e.clue} »` : nx ? 'Bravo, station réussie !' : `Bravo, tu as terminé la ligne ${e.L.name} !`) : 'Presque… regarde ce qui manque';
+    const sec = win && q ? (all ? `<p class="secret">Le coffre s’ouvre ! Le mot de passe était <b>TRÉSORERIE</b>. Bravo, détective !</p>` : `<p class="secret">Lettres trouvées : <b>${QUEST.map(x => done.has(x.id) ? x.clue : '·').join('')}</b></p>`) : '';
+    res.innerHTML = `<div class="res${win?' win':''}"><h3>${head}</h3>${sec}<ul>${list.map(([ok,m]) => `<li class="${ok?'y':'n'}"><i>${ok?'✓':'✗'}</i><span>${m}</span></li>`).join('')}</ul>${win ? (nx ? `<button class="btn c" id="bNext">${q ? 'Niveau' : 'Station'} suivant${q ? '' : 'e'} : ${esc(nx.title)}</button>` : nextLineBtn(e)) : ''}</div>`;
     if (win) { renderMeta(); drawProgress() }
   } finally { b.disabled = false }
 }
@@ -911,6 +1062,9 @@ function nextLineBtn(e){
 res.addEventListener('click', ev => { const b = ev.target.closest('#bNext'); if (!b) return; open(b.dataset.to || cur.L.list[cur.i+1].id); E('title').scrollIntoView({behavior:'smooth', block:'start'}) });
 
 E('bRun').addEventListener('click', () => { res.innerHTML = ''; run(false) });
+E('bAns').addEventListener('click', doCheck);
+E('answer').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); doCheck() } });
+E('answer').addEventListener('input', () => store.set(draftKey(cur.id), E('answer').value));
 E('bCheck').addEventListener('click', doCheck);
 E('bReset').addEventListener('click', () => { code.value = cur.start; store.del(draftKey(cur.id)); res.innerHTML = ''; run(false) });
 E('bHint').addEventListener('click', () => E('hintBox').classList.toggle('on'));
@@ -938,7 +1092,7 @@ code.addEventListener('keydown', ev => {
   }
 });
 let liveT;
-code.addEventListener('input', () => { if (cur && cur.L.mode !== 'sql' && cur.L.mode !== 'js') { clearTimeout(liveT); liveT = setTimeout(() => run(false), 500) } });
+code.addEventListener('input', () => { if (cur && M(cur) !== 'sql' && M(cur) !== 'js') { clearTimeout(liveT); liveT = setTimeout(() => run(false), 500) } });
 
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id) && (!cur || cur.id !== id)) open(id) });
 
@@ -947,9 +1101,10 @@ const start = d => {
   const h = location.hash.slice(1);
   const id = (d && byId(d.cur) && d.cur) || (byId(h) && h) || (ALL.find(x => !done.has(x.id)) || ALL[0]).id;
   open(id);
-  if (d && d.cur === id && typeof d.code === 'string') { code.value = d.code; run(false) }
+  if (d && d.cur === id && typeof d.ans === 'string' && M(cur) === 'read') E('answer').value = d.ans;
+  else if (d && d.cur === id && typeof d.code === 'string') { code.value = d.code; run(false) }
 };
-window.claude?.hot?.snapshot(() => ({cur: cur && cur.id, code: code.value}));
+window.claude?.hot?.snapshot(() => ({cur: cur && cur.id, code: code.value, ans: E('answer').value}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
