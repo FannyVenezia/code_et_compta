@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code et compta</title>
+<meta name="claude:search" content="Site d'exercices de programmation pour grands débutants : 40 exercices progressifs en HTML, CSS, JavaScript et PostgreSQL, sur le thème des factures et de la comptabilité. On écrit son code dans un éditeur, on voit le résultat et on clique sur Vérifier. Présenté comme un plan de métro à quatre lignes colorées dont chaque station est un exercice. Cours de code interactif, tutoriel, bac à sable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f2f4);--mute:light-dark(#555b63,#a4aab3);
+--panel:light-dark(#f4f4f2,#161b23);--rule:light-dark(#e2e2df,#29303b);
+--red:light-dark(#e6261f,#ff4d45);--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#1fc07a);
+--ok:light-dark(#00874c,#1fc07a);--ko:light-dark(#d1221b,#ff6a63);
+--code-bg:#12161d;--code-ink:#e8eaee;--c:var(--red);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+code,pre,textarea,#cons{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.prog{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.prog b{color:var(--ink);font-size:20px}
+.pbar{width:120px;height:8px;border-radius:8px;background:var(--rule);overflow:hidden;display:flex}
+.pbar i{display:block;height:100%}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.01em}
+.hero p{font-size:17px;max-width:46ch;color:var(--mute);margin:18px 0 0}
+.hero p b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.c{background:var(--c);border-color:var(--c);color:var(--on)}
+.btn.ghost{border-color:var(--rule)}
+.btn:disabled{opacity:.5;cursor:wait}
+.small{font-size:14px;color:var(--mute)}
+#map{width:100%;height:410px;display:block;overflow:visible}
+#map .st{cursor:pointer}
+#map .st:hover circle.d,#map .st:focus circle.d{stroke-width:7}
+#map text{font-family:Figtree,system-ui,sans-serif}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* atelier */
+.work{border-top:1px solid var(--rule);background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:700;display:flex;align-items:center;gap:9px}
+.tab .dot{width:14px;height:14px;border-radius:50%;background:var(--lc)}
+.tab span.n{color:var(--mute);font-weight:500;font-size:14px}
+.tab[aria-pressed=true]{border-color:var(--lc);background:var(--lc);color:var(--lon)}
+.tab[aria-pressed=true] span.n{color:inherit;opacity:.85}
+.tab[aria-pressed=true] .dot{background:var(--lon)}
+.strip{position:relative;display:flex;justify-content:space-between;margin:28px 0 8px;padding:0 2px}
+.strip::before{content:"";position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;background:var(--c);border-radius:6px}
+.sb{position:relative;width:42px;height:42px;border-radius:50%;border:5px solid var(--c);background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;padding:0;display:grid;place-items:center}
+.sb.done{background:var(--c);color:var(--on)}
+.sb[aria-current=true]{box-shadow:0 0 0 4px var(--panel),0 0 0 7px var(--ink)}
+@media(max-width:560px){.sb{width:30px;height:30px;border-width:4px;font-size:13px}.strip::before{height:7px;margin-top:-3.5px}}
+
+.ex{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+@media(max-width:980px){.ex{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);font-weight:600}
+.chip{padding:3px 10px;border-radius:999px;background:var(--c);color:var(--on);font-weight:700}
+.chip.lv{background:var(--bg);color:var(--ink);border:1px solid var(--rule)}
+.ex h2{font-size:clamp(28px,3.4vw,40px);margin:12px 0 14px}
+.ctx{margin:0 0 18px;font-size:17px;max-width:62ch}
+.box{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin-top:14px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-left:22px}
+.box li+li{margin-top:6px}
+.box p{margin:0 0 10px}
+.box pre{background:var(--code-bg);color:var(--code-ink);padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+.mission{border:3px solid var(--c)}
+.reveal{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+#hintBox,#solBox{display:none}
+#hintBox.on,#solBox.on{display:block}
+.schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.schema table{width:100%;border-collapse:collapse;font-size:14px}
+.schema caption{text-align:left;font-weight:800;padding-bottom:4px}
+.schema td{padding:3px 6px;border-top:1px solid var(--rule)}
+.schema td:last-child{color:var(--mute)}
+
+.editor{background:var(--code-bg);border-radius:14px;overflow:hidden;border:1px solid #232a35}
+.ebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 16px;color:#aeb5bf;font-size:14px;border-bottom:1px solid #232a35}
+.ebar b{color:#fff}
+#code{display:block;width:100%;min-height:260px;resize:vertical;border:0;outline:0;background:transparent;color:var(--code-ink);font-size:15px;line-height:1.6;padding:14px 16px;tab-size:2;white-space:pre;overflow:auto}
+#code:focus-visible{box-shadow:inset 0 0 0 2px var(--c)}
+.fixed{background:var(--bg);border:1px solid var(--rule);border-radius:12px;margin-bottom:12px}
+.fixed summary{padding:10px 14px;cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.fixed pre{background:var(--code-bg);color:var(--code-ink);padding:12px 14px;font-size:13.5px;border-radius:0 0 12px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.out{background:var(--bg);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.out .lab{padding:8px 14px;font-size:14px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--rule)}
+#frame{display:block;width:100%;height:280px;border:0;background:#fff}
+#cons{background:var(--code-bg);color:var(--code-ink);font:14px/1.55 "JetBrains Mono",monospace;padding:12px 14px;min-height:90px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#cons .e{color:#ff8c86}
+#cons .m{color:#8a93a0}
+#sqlOut{overflow:auto;max-height:340px}
+#sqlOut table{border-collapse:collapse;font-size:14px;width:100%}
+#sqlOut th,#sqlOut td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+#sqlOut th{background:var(--panel);position:sticky;top:0}
+#sqlOut .msg{padding:14px}
+#sqlOut .err{color:var(--ko)}
+.load{padding:14px}
+.load .bar{height:10px;background:var(--rule);border-radius:10px;overflow:hidden;margin-top:8px}
+.load .bar i{display:block;height:100%;width:0;background:var(--green)}
+#res{margin-top:14px}
+#res:empty{display:none}
+.res{background:var(--bg);border-radius:14px;padding:16px 18px;border:2px solid var(--rule)}
+.res.win{border-color:var(--ok)}
+.res h3{font-size:20px;margin-bottom:8px}
+.res ul{list-style:none;margin:0;padding:0}
+.res li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.res li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;margin-top:1px}
+.res li.y i{background:var(--ok)}
+.res li.n i{background:var(--ko)}
+.res .btn{margin-top:12px}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer p{margin:0}
+@media(prefers-reduced-motion:no-preference){.sb,.tab,.btn{transition:background .15s,box-shadow .15s}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <a class="brand" href="#" id="home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor" stroke-width="5"/><rect x="0" y="13" width="34" height="8" rx="2" fill="var(--red)"/></svg>
+    Code et compta
+  </a>
+  <div class="prog"><span><b id="pDone">0</b> / 40 réussis</span><span class="pbar" id="pBar"></span></div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Apprends à coder avec de vraies factures</h1>
+      <p><b>40 exercices sur quatre lignes : HTML, CSS, JavaScript et PostgreSQL.</b> Chaque ligne compte 10 stations, de la toute première balise jusqu'au défi final. Écris ton code, clique sur Vérifier, et la station s'allume.</p>
+      <div class="cta">
+        <button class="btn main" id="go">Commencer</button>
+        <span class="small">Dès 15 ans, rien à installer.</span>
+      </div>
+    </div>
+    <svg id="map" role="img" aria-label="Plan des quatre lignes d'exercices"></svg>
+  </div>
+</section>
+
+<section class="band work" id="atelier">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="Choisir une ligne"></div>
+    <div class="strip" id="strip"></div>
+
+    <div class="ex">
+      <div>
+        <div class="meta" id="meta"></div>
+        <h2 id="title">Chargement…</h2>
+        <p class="ctx" id="ctx"></p>
+        <div class="box mission"><h3>Ta mission</h3><ol id="todo"></ol></div>
+        <div class="box" id="schema" hidden></div>
+        <div class="box"><h3>À savoir</h3><div id="learn"></div></div>
+        <div class="reveal">
+          <button class="btn ghost" id="bHint">Un indice</button>
+          <button class="btn ghost" id="bSol">Voir la solution</button>
+        </div>
+        <div class="box" id="hintBox"><h3>Indice</h3><p id="hint"></p></div>
+        <div class="box" id="solBox"><h3>Solution</h3><pre id="sol"></pre><div class="reveal"><button class="btn ghost" id="bUseSol">Mettre la solution dans l'éditeur</button></div></div>
+      </div>
+
+      <div>
+        <details class="fixed" id="fixedWrap" hidden><summary id="fixedLab">Le HTML de la page (déjà écrit)</summary><pre id="fixed"></pre></details>
+        <div class="editor">
+          <div class="ebar"><span>Ton code <b id="lang">HTML</b></span><span>Ctrl + Entrée pour exécuter</span></div>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code"></textarea>
+        </div>
+        <div class="acts">
+          <button class="btn" id="bRun">Exécuter</button>
+          <button class="btn c" id="bCheck">Vérifier</button>
+          <button class="btn ghost" id="bReset">Recommencer</button>
+        </div>
+        <div class="out" id="outWeb"><div class="lab" id="outLab">Aperçu</div><iframe id="frame" title="Aperçu du résultat"></iframe></div>
+        <div class="out" id="outCons" hidden><div class="lab">Console</div><div id="cons"></div></div>
+        <div class="out" id="outSql" hidden><div class="lab">Résultat de la requête</div><div id="sqlOut"></div></div>
+        <div id="res" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="small">Studio Kiwi, ses fournisseurs, ses factures et tous les montants sont inventés pour les exercices.<br>Ta progression reste dans ce navigateur. Les requêtes SQL sont exécutées dans la page par pg-mem, un simulateur de PostgreSQL.</p>
+    <button class="btn ghost" id="bWipe">Effacer ma progression</button>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const nosp = s => norm(s).replace(/\s/g,'');
+const rgb = s => (String(s).match(/[\d.]+/g) || []).map(Number);
+const px = s => parseFloat(s) || 0;
+const near = (a,b,e=0.01) => typeof a === 'number' && Math.abs(a-b) < e;
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch(e){ return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} },
+  del(k){ try { localStorage.removeItem(k) } catch(e){} }
+};
+const LV = ['Grand débutant','Grand débutant','Grand débutant','Débutant','Débutant','Débutant','Intermédiaire','Intermédiaire','Défi','Défi'];
+
+/* ---------- exercices : HTML ---------- */
+const HTML = [
+{n:'Titre', title:'Le titre de la facture',
+ ctx:`Tu fais un stage au service comptable de Studio Kiwi. Première mission : créer la page web d'une facture. Tout commence par un titre.`,
+ todo:[`Écris un grand titre avec la balise <code>&lt;h1&gt;</code>.`,`Le texte du titre doit être : <b>Facture n°2026-001</b>.`],
+ learn:`<p>En HTML, on entoure le texte avec des <b>balises</b>. Une balise s'ouvre avec <code>&lt;h1&gt;</code> et se ferme avec <code>&lt;/h1&gt;</code> (avec un slash). <code>h1</code> est le titre le plus important de la page.</p>`,
+ ex:`<h1>Mon premier titre</h1>`,
+ start:`<!-- Écris ton titre sous cette ligne -->\n\n`,
+ sol:`<h1>Facture n°2026-001</h1>`,
+ hint:`N'oublie pas la balise de fermeture <code>&lt;/h1&gt;</code>, avec le slash.`,
+ check:c=>[[()=>c.$('h1'),'La page contient une balise &lt;h1&gt;'],[()=>/facture/i.test(c.$('h1').textContent),'Le titre contient le mot « Facture »'],[()=>c.$('h1').textContent.includes('2026-001'),'Le titre contient le numéro 2026-001']]},
+
+{n:'Paragraphes', title:'Qui a envoyé la facture ?',
+ ctx:`Une facture doit dire qui l'a envoyée et quand. On ajoute ces informations dans des paragraphes, sous le titre.`,
+ todo:[`Sous le titre, ajoute un paragraphe <code>&lt;p&gt;</code> : <b>Fournisseur : Papeterie Dupont</b>.`,`Ajoute un deuxième paragraphe : <b>Date : 5 janvier 2026</b>.`],
+ learn:`<p>La balise <code>&lt;p&gt;</code> sert à écrire un paragraphe de texte. Chaque paragraphe a sa propre balise, et le navigateur les affiche les uns sous les autres.</p>`,
+ ex:`<p>Ceci est un paragraphe.</p>\n<p>Et voici un autre paragraphe.</p>`,
+ start:`<h1>Facture n°2026-001</h1>\n\n<!-- Ajoute tes deux paragraphes ici -->\n`,
+ sol:`<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n<p>Date : 5 janvier 2026</p>`,
+ hint:`Écris deux lignes, chacune entre <code>&lt;p&gt;</code> et <code>&lt;/p&gt;</code>.`,
+ check:c=>[[()=>c.$('h1'),'Le titre &lt;h1&gt; est toujours là'],[()=>c.$$('p').length>=2,'Il y a au moins deux paragraphes &lt;p&gt;'],[()=>c.$$('p').some(p=>/dupont/i.test(p.textContent)),'Un paragraphe parle de Papeterie Dupont'],[()=>c.$$('p').some(p=>/janvier\s*2026/i.test(p.textContent)),'Un paragraphe donne la date du 5 janvier 2026']]},
+
+{n:'Gras', title:'Faire ressortir le montant',
+ ctx:`Le comptable veut voir tout de suite combien il faut payer, et avant quelle date. On va mettre ces mots en valeur.`,
+ todo:[`Entoure <b>120 €</b> avec la balise <code>&lt;strong&gt;</code> pour le mettre en gras.`,`Entoure la phrase <b>À payer avant le 5 février 2026.</b> avec <code>&lt;em&gt;</code> pour la mettre en italique.`],
+ learn:`<p>On peut mettre une balise <b>à l'intérieur</b> d'un paragraphe. <code>&lt;strong&gt;</code> signale un texte important (affiché en gras) et <code>&lt;em&gt;</code> un texte mis en avant (affiché en italique).</p>`,
+ ex:`<p>Le total est de <strong>50 €</strong>.</p>\n<p><em>Merci pour votre achat.</em></p>`,
+ start:`<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n<p>Montant à payer : 120 €</p>\n<p>À payer avant le 5 février 2026.</p>`,
+ sol:`<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n<p>Montant à payer : <strong>120 €</strong></p>\n<p><em>À payer avant le 5 février 2026.</em></p>`,
+ hint:`Ne remplace pas la balise <code>&lt;p&gt;</code> : ajoute <code>&lt;strong&gt;</code> à l'intérieur, juste autour de « 120 € ».`,
+ check:c=>[[()=>c.$('strong'),'Il y a une balise &lt;strong&gt;'],[()=>c.$('strong').textContent.includes('120'),'Le montant 120 € est dans &lt;strong&gt;'],[()=>c.$('em'),'Il y a une balise &lt;em&gt;'],[()=>/f[ée]vrier/i.test(c.$('em').textContent),'La date limite est dans &lt;em&gt;']]},
+
+{n:'Listes', title:'La liste des articles',
+ ctx:`Qu'est-ce que Studio Kiwi a acheté ? Une liste rend tout ça plus lisible. Et on va noter les étapes pour traiter une facture.`,
+ todo:[`Sous « Articles achetés », crée une liste à puces <code>&lt;ul&gt;</code> avec 3 articles : Ramette de papier A4, Boîte de 50 stylos, Lot de 10 classeurs.`,`Sous « Étapes », crée une liste numérotée <code>&lt;ol&gt;</code> : Recevoir la facture, Vérifier les montants, Payer le fournisseur.`],
+ learn:`<p><code>&lt;ul&gt;</code> crée une liste à puces, <code>&lt;ol&gt;</code> une liste numérotée. Dans les deux cas, chaque élément est dans une balise <code>&lt;li&gt;</code> (« list item »).</p>`,
+ ex:`<ul>\n  <li>Pommes</li>\n  <li>Poires</li>\n</ul>\n<ol>\n  <li>Se lever</li>\n  <li>Déjeuner</li>\n</ol>`,
+ start:`<h1>Facture n°2026-001</h1>\n\n<h2>Articles achetés</h2>\n<!-- Ta liste à puces ici -->\n\n<h2>Étapes</h2>\n<!-- Ta liste numérotée ici -->\n`,
+ sol:`<h1>Facture n°2026-001</h1>\n\n<h2>Articles achetés</h2>\n<ul>\n  <li>Ramette de papier A4</li>\n  <li>Boîte de 50 stylos</li>\n  <li>Lot de 10 classeurs</li>\n</ul>\n\n<h2>Étapes</h2>\n<ol>\n  <li>Recevoir la facture</li>\n  <li>Vérifier les montants</li>\n  <li>Payer le fournisseur</li>\n</ol>`,
+ hint:`La structure est toujours la même : <code>&lt;ul&gt;</code> autour de tout, puis une ligne <code>&lt;li&gt;…&lt;/li&gt;</code> par article.`,
+ check:c=>[[()=>c.$('ul'),'Il y a une liste à puces &lt;ul&gt;'],[()=>c.$$('ul li').length>=3,'La liste à puces a au moins 3 articles'],[()=>/ramette/i.test(c.$('ul').textContent),'La ramette de papier est dans la liste'],[()=>c.$('ol'),'Il y a une liste numérotée &lt;ol&gt;'],[()=>c.$$('ol li').length>=3,'La liste numérotée a 3 étapes']]},
+
+{n:'Liens', title:'Contacter le fournisseur',
+ ctx:`Si une facture pose question, il faut pouvoir joindre le fournisseur rapidement. On ajoute des liens.`,
+ todo:[`Ajoute un lien <code>&lt;a&gt;</code> vers le site du fournisseur : <code>https://example.com</code>, avec le texte « Site de Papeterie Dupont ».`,`Ajoute un second lien qui écrit un e-mail à <code>compta@example.com</code> (son adresse commence par <code>mailto:</code>).`],
+ learn:`<p>Un lien s'écrit avec la balise <code>&lt;a&gt;</code>. L'adresse se met dans l'<b>attribut</b> <code>href</code>, et le texte cliquable entre les balises. Avec <code>mailto:</code>, le lien ouvre la messagerie.</p>`,
+ ex:`<a href="https://www.wikipedia.org">Aller sur Wikipédia</a>\n<a href="mailto:contact@example.com">Nous écrire</a>`,
+ start:`<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n\n<p>\n  <!-- Lien vers le site -->\n</p>\n<p>\n  <!-- Lien e-mail -->\n</p>`,
+ sol:`<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n\n<p>\n  <a href="https://example.com">Site de Papeterie Dupont</a>\n</p>\n<p>\n  <a href="mailto:compta@example.com">Écrire à la comptabilité</a>\n</p>`,
+ hint:`L'adresse va entre guillemets dans <code>href="…"</code>, à l'intérieur de la balise ouvrante.`,
+ check:c=>[[()=>c.$('a[href^="http"]'),'Il y a un lien qui commence par https://'],[()=>c.$('a[href*="example.com"]:not([href^="mailto"])'),'Le lien mène à example.com'],[()=>c.$('a[href^="http"]').textContent.trim().length>2,'Le lien vers le site a un texte cliquable'],[()=>c.$('a[href^="mailto:"]'),'Il y a un lien mailto:'],[()=>/compta@example\.com/.test(c.$('a[href^="mailto:"]').getAttribute('href')),"Le lien e-mail va vers compta@example.com"]]},
+
+{n:'Tableau', title:'Un premier tableau',
+ ctx:`Sur une facture, les articles et leurs prix sont rangés dans un tableau. C'est le moment d'en construire un.`,
+ todo:[`Crée un tableau <code>&lt;table&gt;</code>.`,`Première ligne : deux cases d'en-tête <code>&lt;th&gt;</code> : Article, Prix.`,`Puis trois lignes : Ramette de papier A4 / 25 €, Boîte de 50 stylos / 15 €, Lot de 10 classeurs / 80 €.`],
+ learn:`<p>Un tableau se construit ligne par ligne. <code>&lt;tr&gt;</code> crée une ligne (« table row »). Dans chaque ligne, <code>&lt;th&gt;</code> crée une case de titre et <code>&lt;td&gt;</code> une case normale.</p>`,
+ ex:`<table>\n  <tr><th>Jour</th><th>Repas</th></tr>\n  <tr><td>Lundi</td><td>Pâtes</td></tr>\n</table>`,
+ start:`<h1>Facture n°2026-001</h1>\n\n<table>\n  <tr>\n    <th>Article</th>\n    <!-- complète l'en-tête -->\n  </tr>\n  <!-- ajoute les 3 lignes d'articles -->\n</table>`,
+ sol:`<h1>Facture n°2026-001</h1>\n\n<table>\n  <tr>\n    <th>Article</th>\n    <th>Prix</th>\n  </tr>\n  <tr><td>Ramette de papier A4</td><td>25 €</td></tr>\n  <tr><td>Boîte de 50 stylos</td><td>15 €</td></tr>\n  <tr><td>Lot de 10 classeurs</td><td>80 €</td></tr>\n</table>`,
+ hint:`Chaque ligne d'article ressemble à : <code>&lt;tr&gt;&lt;td&gt;Nom&lt;/td&gt;&lt;td&gt;Prix&lt;/td&gt;&lt;/tr&gt;</code>.`,
+ check:c=>[[()=>c.$('table'),'Il y a un tableau &lt;table&gt;'],[()=>c.$$('th').length>=2,"L'en-tête a deux cases &lt;th&gt;"],[()=>c.$$('table tr').length>=4,'Le tableau a 1 ligne d’en-tête et 3 lignes d’articles'],[()=>c.$$('td').length>=6,'Chaque article a un nom et un prix (6 cases &lt;td&gt;)'],[()=>/80/.test(c.$('table').textContent),'Les classeurs à 80 € sont dans le tableau']]},
+
+{n:'Total', title:'Un tableau de facture complet',
+ ctx:`Un vrai tableau de facture a trois parties : l'en-tête, le corps avec les articles, et le pied avec le total. Ça aide aussi les lecteurs d'écran.`,
+ todo:[`Range la ligne d'en-tête dans <code>&lt;thead&gt;</code>.`,`Range les trois lignes d'articles dans <code>&lt;tbody&gt;</code>.`,`Ajoute un <code>&lt;tfoot&gt;</code> avec une ligne : <b>Total</b> / <b>120 €</b>.`],
+ learn:`<p><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> et <code>&lt;tfoot&gt;</code> regroupent les lignes d'un tableau. Elles ne changent presque rien à l'affichage, mais elles donnent du sens : le navigateur sait où sont les titres, les données et le total.</p>`,
+ ex:`<table>\n  <thead><tr><th>Mois</th><th>Ventes</th></tr></thead>\n  <tbody><tr><td>Janvier</td><td>10</td></tr></tbody>\n  <tfoot><tr><td>Total</td><td>10</td></tr></tfoot>\n</table>`,
+ start:`<h1>Facture n°2026-001</h1>\n\n<table>\n  <tr><th>Article</th><th>Prix</th></tr>\n  <tr><td>Ramette de papier A4</td><td>25 €</td></tr>\n  <tr><td>Boîte de 50 stylos</td><td>15 €</td></tr>\n  <tr><td>Lot de 10 classeurs</td><td>80 €</td></tr>\n</table>`,
+ sol:`<h1>Facture n°2026-001</h1>\n\n<table>\n  <thead>\n    <tr><th>Article</th><th>Prix</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ramette de papier A4</td><td>25 €</td></tr>\n    <tr><td>Boîte de 50 stylos</td><td>15 €</td></tr>\n    <tr><td>Lot de 10 classeurs</td><td>80 €</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><th>Total</th><td>120 €</td></tr>\n  </tfoot>\n</table>`,
+ hint:`<code>&lt;thead&gt;</code> entoure la première ligne <code>&lt;tr&gt;</code>, <code>&lt;tbody&gt;</code> entoure les trois suivantes. Le <code>&lt;tfoot&gt;</code> se met à la fin, avant <code>&lt;/table&gt;</code>.`,
+ check:c=>[[()=>c.$('thead th'),"L'en-tête est dans &lt;thead&gt;"],[()=>c.$$('tbody tr').length>=3,'Les 3 articles sont dans &lt;tbody&gt;'],[()=>c.$('tfoot'),'Il y a un &lt;tfoot&gt;'],[()=>/total/i.test(c.$('tfoot').textContent),'Le pied du tableau contient « Total »'],[()=>/120/.test(c.$('tfoot').textContent),'Le total est de 120 €']]},
+
+{n:'Formulaire', title:'La note de frais',
+ ctx:`Les salariés de Studio Kiwi déclarent leurs dépenses (train, repas…) dans une note de frais. Crée le formulaire qu'ils vont remplir.`,
+ todo:[`Un champ texte pour le <b>motif</b> : <code>&lt;input type="text" id="motif"&gt;</code>.`,`Un champ nombre pour le <b>montant</b> (<code>type="number"</code>, id <code>montant</code>).`,`Un champ date pour la <b>date</b> de la dépense (<code>type="date"</code>, id <code>date</code>).`,`Chaque champ a son <code>&lt;label&gt;</code>, relié par <code>for</code> à l'<code>id</code> du champ.`],
+ learn:`<p><code>&lt;form&gt;</code> regroupe des champs. <code>&lt;input&gt;</code> crée un champ ; son attribut <code>type</code> change sa forme (texte, nombre, date…). Le <code>&lt;label&gt;</code> écrit le nom du champ : quand son <code>for</code> est égal à l'<code>id</code> du champ, cliquer sur le texte place le curseur dans le champ.</p>`,
+ ex:`<form>\n  <label for="prenom">Prénom</label>\n  <input type="text" id="prenom">\n</form>`,
+ start:`<h1>Note de frais</h1>\n\n<form>\n  <p>\n    <label for="motif">Motif</label>\n    <input type="text" id="motif">\n  </p>\n  <!-- Ajoute le champ montant -->\n\n  <!-- Ajoute le champ date -->\n\n</form>`,
+ sol:`<h1>Note de frais</h1>\n\n<form>\n  <p>\n    <label for="motif">Motif</label>\n    <input type="text" id="motif">\n  </p>\n  <p>\n    <label for="montant">Montant (€)</label>\n    <input type="number" id="montant" step="0.01">\n  </p>\n  <p>\n    <label for="date">Date de la dépense</label>\n    <input type="date" id="date">\n  </p>\n</form>`,
+ hint:`Copie le bloc du motif et change trois choses : le <code>for</code>, le <code>type</code> et l'<code>id</code>.`,
+ check:c=>{const lab=i=>i&&i.id&&c.$('label[for="'+i.id+'"]');return[[()=>c.$('form'),'Les champs sont dans un &lt;form&gt;'],[()=>c.$('input[type=text]'),'Il y a un champ texte'],[()=>c.$('input[type=number]'),'Il y a un champ nombre pour le montant'],[()=>c.$('input[type=date]'),'Il y a un champ date'],[()=>c.$$('input').length>=3&&c.$$('input').every(lab),'Chaque champ a un &lt;label&gt; relié par for et id']]}},
+
+{n:'Choix', title:'Une note de frais complète',
+ ctx:`Le service compta veut classer chaque dépense dans une catégorie, et ne plus recevoir de notes de frais sans montant.`,
+ todo:[`Ajoute une liste déroulante <code>&lt;select&gt;</code> (id <code>categorie</code>) avec trois choix : Transport, Repas, Hôtel.`,`Rends le champ montant obligatoire avec l'attribut <code>required</code>.`,`Ajoute une zone de commentaire <code>&lt;textarea&gt;</code>.`,`Termine par un bouton <code>&lt;button type="submit"&gt;</code> « Envoyer ».`],
+ learn:`<p><code>&lt;select&gt;</code> crée une liste déroulante ; chaque choix est une balise <code>&lt;option&gt;</code>. L'attribut <code>required</code> empêche d'envoyer le formulaire si le champ est vide. <code>&lt;textarea&gt;</code> est un champ de texte sur plusieurs lignes.</p>`,
+ ex:`<label for="taille">Taille</label>\n<select id="taille">\n  <option>S</option>\n  <option>M</option>\n</select>\n<input type="email" required>`,
+ start:`<h1>Note de frais</h1>\n\n<form>\n  <p>\n    <label for="motif">Motif</label>\n    <input type="text" id="motif">\n  </p>\n  <p>\n    <label for="montant">Montant (€)</label>\n    <input type="number" id="montant" step="0.01">\n  </p>\n  <!-- Catégorie, commentaire et bouton -->\n\n</form>`,
+ sol:`<h1>Note de frais</h1>\n\n<form>\n  <p>\n    <label for="motif">Motif</label>\n    <input type="text" id="motif">\n  </p>\n  <p>\n    <label for="montant">Montant (€)</label>\n    <input type="number" id="montant" step="0.01" required>\n  </p>\n  <p>\n    <label for="categorie">Catégorie</label>\n    <select id="categorie">\n      <option>Transport</option>\n      <option>Repas</option>\n      <option>Hôtel</option>\n    </select>\n  </p>\n  <p>\n    <label for="commentaire">Commentaire</label>\n    <textarea id="commentaire"></textarea>\n  </p>\n  <button type="submit">Envoyer</button>\n</form>`,
+ hint:`<code>required</code> s'écrit seul, à l'intérieur de la balise : <code>&lt;input type="number" id="montant" required&gt;</code>. Clique sur Envoyer avec un montant vide pour le tester.`,
+ check:c=>[[()=>c.$('select'),'Il y a une liste déroulante &lt;select&gt;'],[()=>c.$$('select option').length>=3,'La liste propose au moins 3 catégories'],[()=>/h[oô]tel/i.test(c.$('select').textContent),'« Hôtel » fait partie des choix'],[()=>c.$('#montant[required], input[type=number][required]'),'Le montant est obligatoire (required)'],[()=>c.$('textarea'),'Il y a une zone de commentaire'],[()=>c.$('form button, form input[type=submit]'),"Il y a un bouton pour envoyer"]]},
+
+{n:'Page entière', title:'Défi : la page facture complète',
+ ctx:`Dernière station HTML ! Assemble une vraie page, découpée en zones qui ont un sens : l'en-tête, le contenu principal et le pied de page.`,
+ todo:[`Un <code>&lt;header&gt;</code> qui contient le <code>&lt;h1&gt;</code> « Facture n°2026-001 » et le nom de l'émetteur.`,`Un <code>&lt;main&gt;</code> qui contient une <code>&lt;section&gt;</code> avec un titre <code>&lt;h2&gt;</code> et le tableau des articles (avec son total).`,`Un <code>&lt;footer&gt;</code> avec la phrase « Merci pour votre confiance ».`],
+ learn:`<p>Les balises <b>sémantiques</b> décrivent le rôle de chaque partie : <code>&lt;header&gt;</code> (en-tête), <code>&lt;main&gt;</code> (contenu principal, une seule fois par page), <code>&lt;section&gt;</code> (un thème), <code>&lt;footer&gt;</code> (pied de page). Les moteurs de recherche et les lecteurs d'écran s'en servent.</p>`,
+ ex:`<header><h1>Mon blog</h1></header>\n<main>\n  <section><h2>Article</h2><p>…</p></section>\n</main>\n<footer>© 2026</footer>`,
+ start:`<!-- En-tête -->\n\n<!-- Contenu principal -->\n\n<!-- Pied de page -->\n`,
+ sol:`<header>\n  <h1>Facture n°2026-001</h1>\n  <p>Émise par Papeterie Dupont, le 5 janvier 2026</p>\n</header>\n\n<main>\n  <section>\n    <h2>Détail des articles</h2>\n    <table>\n      <thead>\n        <tr><th>Article</th><th>Prix</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>Ramette de papier A4</td><td>25 €</td></tr>\n        <tr><td>Boîte de 50 stylos</td><td>15 €</td></tr>\n        <tr><td>Lot de 10 classeurs</td><td>80 €</td></tr>\n      </tbody>\n      <tfoot>\n        <tr><th>Total</th><td>120 €</td></tr>\n      </tfoot>\n    </table>\n  </section>\n</main>\n\n<footer>\n  <p>Merci pour votre confiance</p>\n</footer>`,
+ hint:`Pars du tableau de la station 7 : colle-le dans une <code>&lt;section&gt;</code>, elle-même dans <code>&lt;main&gt;</code>.`,
+ check:c=>[[()=>c.$('header h1'),'Le &lt;h1&gt; est dans un &lt;header&gt;'],[()=>/2026-001/.test(c.$('header h1').textContent),'Le titre donne le numéro de facture'],[()=>c.$('main section h2'),'&lt;main&gt; contient une &lt;section&gt; avec un &lt;h2&gt;'],[()=>c.$('main table tbody tr'),'Le tableau des articles est dans &lt;main&gt;'],[()=>c.$('main tfoot'),'Le tableau a son total dans &lt;tfoot&gt;'],[()=>c.$('footer'),'Il y a un &lt;footer&gt;'],[()=>/confiance/i.test(c.$('footer').textContent),'Le pied de page dit « Merci pour votre confiance »']]}
+];
+
+/* ---------- exercices : CSS ---------- */
+const H_INV = `<h1>Facture n°2026-001</h1>\n<p>Fournisseur : Papeterie Dupont</p>\n<p>Date : 5 janvier 2026</p>`;
+const H_TAB = `<h1>Facture n°2026-001</h1>\n<table>\n  <thead>\n    <tr><th>Article</th><th>Prix</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ramette de papier A4</td><td>25 €</td></tr>\n    <tr><td>Boîte de 50 stylos</td><td>15 €</td></tr>\n    <tr><td>Lot de 10 classeurs</td><td>80 €</td></tr>\n    <tr><td>Agrafeuse</td><td>12 €</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><th>Total</th><td>132 €</td></tr>\n  </tfoot>\n</table>\n<button>Valider la facture</button>`;
+const H_BOX = `<div class="facture">\n  <h2>Facture F-2026-004</h2>\n  <p>Fournisseur : InfoPlus</p>\n  <p>Montant : 1 490,00 € HT</p>\n</div>`;
+const CSS = [
+{n:'Couleur', title:'Un titre en couleur',
+ ctx:`La facture est prête, mais elle est toute noire et blanche. Le CSS sert à la décorer. On commence par colorer le titre.`,
+ todo:[`Dans la règle <code>h1</code>, ajoute la propriété <code>color</code> avec la couleur de ton choix (pas le noir).`],
+ learn:`<p>Une règle CSS dit <b>qui</b> on décore (le sélecteur, ici <code>h1</code>) et <b>comment</b> (des propriétés entre accolades). Chaque propriété s'écrit <code>nom: valeur;</code> avec deux-points et point-virgule. Une couleur peut être un nom anglais (<code>blue</code>) ou un code (<code>#0a5cff</code>).</p>`,
+ ex:`p {\n  color: purple;\n}`,
+ h:H_INV, start:`/* Donne une couleur au titre */\nh1 {\n  \n}`,
+ sol:`h1 {\n  color: #0a5cff;\n}`,
+ hint:`Écris <code>color: blue;</code> entre les accolades. N'oublie pas le point-virgule.`,
+ check:c=>[[()=>{const k=rgb(c.cs(c.$('h1')).color);return k[0]+k[1]+k[2]>0},'Le titre n’est plus noir'],[()=>/color\s*:/.test(c.src),'Tu as utilisé la propriété color']]},
+
+{n:'Fond et police', title:'Le fond et la police',
+ ctx:`Pour que la facture soit agréable à lire, on change la couleur du fond de la page et la police du texte.`,
+ todo:[`Dans la règle <code>body</code>, donne une couleur de fond avec <code>background-color</code> (par exemple <code>#fff8e7</code>).`,`Change la police avec <code>font-family: Arial, sans-serif;</code>.`,`Mets les paragraphes <code>p</code> en gris : <code>color: #555;</code>.`],
+ learn:`<p><code>body</code> représente toute la page : ce qu'on lui donne s'applique à tout ce qu'elle contient. <code>font-family</code> accepte plusieurs polices séparées par des virgules : si la première n'existe pas, le navigateur prend la suivante.</p>`,
+ ex:`body {\n  background-color: lightyellow;\n  font-family: Verdana, sans-serif;\n}`,
+ h:H_INV, start:`body {\n  \n}\n\np {\n  \n}`,
+ sol:`body {\n  background-color: #fff8e7;\n  font-family: Arial, sans-serif;\n}\n\np {\n  color: #555;\n}`,
+ hint:`Trois propriétés à écrire : deux dans <code>body { }</code> et une dans <code>p { }</code>.`,
+ check:c=>[[()=>{const b=c.cs(c.d.body).backgroundColor;return b!=='rgba(0, 0, 0, 0)'&&b!=='rgb(255, 255, 255)'},'La page a une couleur de fond'],[()=>/font-family/.test(c.src)&&!/times/i.test(c.cs(c.d.body).fontFamily),'La police a changé'],[()=>{const k=rgb(c.cs(c.$('p')).color);return k[0]+k[1]+k[2]>0},'Les paragraphes ne sont plus noirs']]},
+
+{n:'Tailles', title:'La bonne taille',
+ ctx:`Le montant doit sauter aux yeux. On va régler la taille et l'épaisseur des textes.`,
+ todo:[`Donne au titre <code>h1</code> une taille de <code>40px</code> avec <code>font-size</code>.`,`Le paragraphe qui a la classe <code>montant</code> : taille <code>28px</code> et texte gras avec <code>font-weight: bold;</code>.`],
+ learn:`<p><code>font-size</code> règle la taille du texte, souvent en pixels (<code>px</code>). <code>font-weight</code> règle l'épaisseur (<code>normal</code> ou <code>bold</code>). Pour viser un élément qui a <code>class="montant"</code>, on écrit le sélecteur <code>.montant</code> avec un point.</p>`,
+ ex:`h2 {\n  font-size: 24px;\n}\n.important {\n  font-weight: bold;\n}`,
+ h:`<h1>Facture n°2026-001</h1>\n<p>Montant à payer :</p>\n<p class="montant">120,00 €</p>\n<p>À payer avant le 5 février 2026.</p>`,
+ start:`h1 {\n  \n}\n\n/* Le sélecteur d'une classe commence par un point */\n.montant {\n  \n}`,
+ sol:`h1 {\n  font-size: 40px;\n}\n\n.montant {\n  font-size: 28px;\n  font-weight: bold;\n}`,
+ hint:`Pas d'espace entre le nombre et <code>px</code> : <code>40px</code>, pas <code>40 px</code>.`,
+ check:c=>[[()=>c.cs(c.$('h1')).fontSize==='40px','Le titre mesure 40px'],[()=>c.cs(c.$('.montant')).fontSize==='28px','Le montant mesure 28px'],[()=>+c.cs(c.$('.montant')).fontWeight>=600,'Le montant est en gras'],[()=>c.cs(c.$$('p')[0]).fontSize!=='28px','Les autres paragraphes n’ont pas changé']]},
+
+{n:'Classes', title:'Payée ou pas payée ?',
+ ctx:`Le tableau de suivi montre l'état de chaque facture. On veut voir d'un coup d'œil ce qui est payé (vert), en attente (orange) ou en retard (rouge).`,
+ todo:[`Les éléments avec la classe <code>payee</code> : texte vert.`,`Classe <code>attente</code> : texte orange.`,`Classe <code>retard</code> : texte rouge et gras.`],
+ learn:`<p>Une classe permet de donner le même style à plusieurs éléments. Un élément peut avoir plusieurs classes : <code>class="statut payee"</code> a les classes <code>statut</code> et <code>payee</code>. Les styles des deux s'additionnent.</p>`,
+ ex:`.promo {\n  color: crimson;\n}`,
+ h:`<h1>Suivi des factures</h1>\n<p class="statut payee">F-2026-001 : payée</p>\n<p class="statut attente">F-2026-002 : en attente</p>\n<p class="statut retard">F-2026-003 : en retard</p>\n<p class="statut payee">F-2026-004 : payée</p>`,
+ start:`.statut {\n  font-size: 18px;\n}\n\n/* Ajoute les règles .payee, .attente et .retard */\n`,
+ sol:`.statut {\n  font-size: 18px;\n}\n\n.payee {\n  color: green;\n}\n\n.attente {\n  color: orange;\n}\n\n.retard {\n  color: red;\n  font-weight: bold;\n}`,
+ hint:`Crée trois règles, une par classe, chacune avec un point devant son nom.`,
+ check:c=>{const k=s=>rgb(c.cs(c.$(s)).color);return[[()=>{const x=k('.payee');return x[1]>x[0]&&x[1]>x[2]},'Les factures payées sont en vert'],[()=>{const x=k('.attente');return x[0]>150&&x[1]>60&&x[2]<x[1]},'Les factures en attente sont en orange'],[()=>{const x=k('.retard');return x[0]>x[1]+60&&x[0]>x[2]+60},'Les factures en retard sont en rouge'],[()=>+c.cs(c.$('.retard')).fontWeight>=600,'Les factures en retard sont en gras']]}},
+
+{n:'Bordure', title:'Une facture en forme de carte',
+ ctx:`On veut que la facture ressemble à une feuille posée sur le bureau : un cadre, de l'espace à l'intérieur et des coins arrondis.`,
+ todo:[`Sur <code>.facture</code>, ajoute une bordure : <code>border: 2px solid #0a5cff;</code>.`,`Ajoute un espace intérieur de <code>20px</code> avec <code>padding</code>.`,`Arrondis les coins avec <code>border-radius: 12px;</code> et donne un fond blanc.`],
+ learn:`<p>Chaque élément est une <b>boîte</b>. <code>border</code> dessine son cadre (épaisseur, style, couleur). <code>padding</code> ajoute de l'espace <b>entre le cadre et le contenu</b>. <code>border-radius</code> arrondit les coins.</p>`,
+ ex:`.carte {\n  border: 1px dashed gray;\n  padding: 10px;\n  border-radius: 6px;\n}`,
+ h:H_BOX, start:`body {\n  background-color: #eef2f7;\n  font-family: Arial, sans-serif;\n}\n\n.facture {\n  \n}`,
+ sol:`body {\n  background-color: #eef2f7;\n  font-family: Arial, sans-serif;\n}\n\n.facture {\n  background-color: white;\n  border: 2px solid #0a5cff;\n  padding: 20px;\n  border-radius: 12px;\n}`,
+ hint:`<code>border</code> prend trois valeurs séparées par des espaces : l'épaisseur, le style (<code>solid</code>) et la couleur.`,
+ check:c=>{const s=()=>c.cs(c.$('.facture'));return[[()=>px(s().borderTopWidth)>=1&&s().borderTopStyle==='solid','La facture a une bordure pleine'],[()=>px(s().paddingTop)===20&&px(s().paddingLeft)===20,'L’espace intérieur est de 20px'],[()=>px(s().borderTopLeftRadius)>0,'Les coins sont arrondis'],[()=>{const k=rgb(s().backgroundColor);return k.length>=3&&(k[3]===undefined||k[3]>0)&&k[0]>240&&k[1]>240&&k[2]>240},'Le fond de la facture est blanc']]}},
+
+{n:'Centrer', title:'Centrer la facture',
+ ctx:`Sur un grand écran, la facture s'étire sur toute la largeur. On va limiter sa largeur et la placer au milieu de la page.`,
+ todo:[`Limite la largeur de <code>.facture</code> avec <code>max-width: 400px;</code>.`,`Centre-la avec <code>margin: 40px auto;</code> (40px en haut et en bas, automatique à gauche et à droite).`,`Bonus : ajoute une ombre avec <code>box-shadow</code>.`],
+ learn:`<p><code>margin</code> est l'espace <b>autour</b> de la boîte (à l'extérieur du cadre). Avec <code>auto</code> à gauche et à droite, le navigateur partage l'espace libre en deux : la boîte se retrouve centrée.</p>`,
+ ex:`.encadre {\n  max-width: 300px;\n  margin: 20px auto;\n  box-shadow: 0 4px 12px rgba(0,0,0,0.15);\n}`,
+ h:H_BOX, start:`body {\n  background-color: #eef2f7;\n  font-family: Arial, sans-serif;\n}\n\n.facture {\n  background-color: white;\n  border: 2px solid #0a5cff;\n  padding: 20px;\n  border-radius: 12px;\n  /* Ajoute max-width et margin */\n}`,
+ sol:`body {\n  background-color: #eef2f7;\n  font-family: Arial, sans-serif;\n}\n\n.facture {\n  background-color: white;\n  border: 2px solid #0a5cff;\n  padding: 20px;\n  border-radius: 12px;\n  max-width: 400px;\n  margin: 40px auto;\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);\n}`,
+ hint:`Avec <code>margin: 40px auto;</code>, la première valeur vaut pour le haut et le bas, la deuxième pour la gauche et la droite.`,
+ check:c=>{const f=()=>c.$('.facture');return[[()=>/max-width\s*:\s*400px/.test(c.src)||px(c.cs(f()).maxWidth)===400,'La largeur est limitée à 400px'],[()=>{const r=f().getBoundingClientRect(),W=c.d.documentElement.clientWidth;return Math.abs(r.left-(W-r.right))<3&&r.left>1},'La facture est centrée'],[()=>px(c.cs(f()).marginTop)>=30,'Il y a de l’espace au-dessus (margin)']]}},
+
+{n:'Tableau', title:'Un tableau bien rangé',
+ ctx:`Le tableau des articles est difficile à lire : les cases sont collées et il n'y a pas de lignes. Mets-le en forme.`,
+ todo:[`Sur <code>table</code> : <code>border-collapse: collapse;</code> et <code>width: 100%;</code>.`,`Sur <code>th, td</code> : une bordure de 1px et un <code>padding</code> de 10px.`,`Sur <code>th</code> : un fond coloré et un texte blanc.`],
+ learn:`<p>Pour appliquer la même règle à plusieurs sélecteurs, on les sépare par une virgule : <code>th, td { … }</code>. <code>border-collapse: collapse</code> fusionne les bordures des cases voisines pour n'avoir qu'un seul trait.</p>`,
+ ex:`h1, h2 {\n  color: navy;\n}`,
+ h:H_TAB, start:`body {\n  font-family: Arial, sans-serif;\n}\n\ntable {\n  \n}\n\nth, td {\n  \n}\n\nth {\n  \n}`,
+ sol:`body {\n  font-family: Arial, sans-serif;\n}\n\ntable {\n  border-collapse: collapse;\n  width: 100%;\n}\n\nth, td {\n  border: 1px solid #ccc;\n  padding: 10px;\n  text-align: left;\n}\n\nth {\n  background-color: #0a5cff;\n  color: white;\n}`,
+ hint:`Écris les propriétés dans les trois règles déjà prêtes. Pour le texte blanc : <code>color: white;</code>.`,
+ check:c=>{const th=()=>c.cs(c.$('th')),td=()=>c.cs(c.$('td'));return[[()=>c.cs(c.$('table')).borderCollapse==='collapse','Les bordures sont fusionnées'],[()=>c.$('table').getBoundingClientRect().width>=c.d.body.clientWidth-2,'Le tableau prend toute la largeur'],[()=>px(td().borderTopWidth)>=1&&px(th().borderTopWidth)>=1,'Les cases ont une bordure'],[()=>px(td().paddingLeft)>=10&&px(th().paddingLeft)>=10,'Les cases ont 10px d’espace intérieur'],[()=>th().backgroundColor!=='rgba(0, 0, 0, 0)','Les titres ont un fond coloré'],[()=>{const k=rgb(th().color);return k[0]>230&&k[1]>230&&k[2]>230},'Le texte des titres est blanc']]}},
+
+{n:'Survol', title:'Lignes zébrées et bouton vivant',
+ ctx:`Dans les longues listes de factures, on se perd de ligne en ligne. Une ligne sur deux colorée, ça aide. Et le bouton doit réagir quand on passe la souris dessus.`,
+ todo:[`Colore une ligne sur deux du corps du tableau avec <code>tbody tr:nth-child(even)</code>.`,`Mets le total (<code>tfoot</code>) en gras.`,`Change la couleur de fond du bouton au survol avec <code>button:hover</code>.`],
+ learn:`<p>Les <b>pseudo-classes</b> ciblent un élément dans une situation précise. <code>:nth-child(even)</code> vise les éléments pairs (2ᵉ, 4ᵉ…). <code>:hover</code> s'applique seulement quand la souris est sur l'élément. Le sélecteur <code>tbody tr</code> veut dire « les tr qui sont dans tbody ».</p>`,
+ ex:`li:nth-child(odd) {\n  background-color: #eee;\n}\na:hover {\n  color: red;\n}`,
+ h:H_TAB, start:`body { font-family: Arial, sans-serif; }\ntable { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #ccc; padding: 10px; text-align: left; }\nbutton { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background-color: #0a5cff; color: white; }\n\n/* Ta règle pour les lignes paires */\n\n/* Le total en gras */\n\n/* Le bouton au survol */\n`,
+ sol:`body { font-family: Arial, sans-serif; }\ntable { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #ccc; padding: 10px; text-align: left; }\nbutton { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background-color: #0a5cff; color: white; }\n\ntbody tr:nth-child(even) {\n  background-color: #eef3ff;\n}\n\ntfoot {\n  font-weight: bold;\n}\n\nbutton:hover {\n  background-color: #e6261f;\n}`,
+ hint:`Pour le survol, écris une nouvelle règle <code>button:hover { background-color: … }</code>. Passe la souris sur le bouton de l'aperçu pour tester.`,
+ check:c=>{const r=()=>c.$$('tbody tr');return[[()=>{const a=c.cs(r()[0]).backgroundColor,b=c.cs(r()[1]).backgroundColor;return a!==b&&b!=='rgba(0, 0, 0, 0)'},'Les lignes paires ont un fond différent'],[()=>c.cs(r()[0]).backgroundColor===c.cs(r()[2]).backgroundColor,'Les lignes impaires restent comme avant'],[()=>+c.cs(c.$('tfoot td')).fontWeight>=600,'Le total est en gras'],[()=>/button\s*:hover\s*\{[^}]*background/.test(c.src),'Le bouton change de fond au survol']]}},
+
+{n:'Flexbox', title:'Défi : les cartes côte à côte',
+ ctx:`Le tableau de bord du service compta montre trois compteurs : factures, reçus et devis à traiter. Ils sont empilés ; il faut les aligner sur une ligne.`,
+ todo:[`Sur <code>.cartes</code> : <code>display: flex;</code> pour mettre les cartes côte à côte.`,`Ajoute un espace de <code>16px</code> entre elles avec <code>gap</code>.`,`Sur <code>.carte</code> : <code>flex: 1;</code> pour qu'elles aient toutes la même largeur.`],
+ learn:`<p><b>Flexbox</b> range les enfants d'un élément sur une ligne. On l'active sur le <b>parent</b> avec <code>display: flex</code>. <code>gap</code> règle l'espace entre les enfants, et <code>flex: 1</code> sur chaque enfant leur fait partager la place à égalité.</p>`,
+ ex:`.menu {\n  display: flex;\n  gap: 8px;\n}\n.menu a {\n  flex: 1;\n}`,
+ h:`<h1>Tableau de bord</h1>\n<div class="cartes">\n  <div class="carte factures">Factures<strong>12</strong></div>\n  <div class="carte recus">Reçus<strong>8</strong></div>\n  <div class="carte devis">Devis<strong>3</strong></div>\n</div>`,
+ start:`body { font-family: Arial, sans-serif; background-color: #f4f4f2; }\n.carte { background-color: white; border-radius: 12px; padding: 16px; border-top: 6px solid; }\n.carte strong { display: block; font-size: 36px; }\n.factures { border-color: #e6261f; }\n.recus { border-color: #0a5cff; }\n.devis { border-color: #00a05a; }\n\n.cartes {\n  \n}\n`,
+ sol:`body { font-family: Arial, sans-serif; background-color: #f4f4f2; }\n.carte { background-color: white; border-radius: 12px; padding: 16px; border-top: 6px solid; flex: 1; }\n.carte strong { display: block; font-size: 36px; }\n.factures { border-color: #e6261f; }\n.recus { border-color: #0a5cff; }\n.devis { border-color: #00a05a; }\n\n.cartes {\n  display: flex;\n  gap: 16px;\n}\n`,
+ hint:`<code>display: flex</code> et <code>gap</code> vont sur <code>.cartes</code> (le parent). <code>flex: 1</code> va sur <code>.carte</code> (chaque enfant).`,
+ check:c=>{const k=()=>c.$$('.carte').map(e=>e.getBoundingClientRect());return[[()=>c.cs(c.$('.cartes')).display==='flex','.cartes utilise display: flex'],[()=>px(c.cs(c.$('.cartes')).columnGap)===16,'L’espace entre les cartes est de 16px'],[()=>{const r=k();return Math.abs(r[0].top-r[2].top)<1},'Les trois cartes sont sur la même ligne'],[()=>{const r=k();return Math.abs(r[0].width-r[2].width)<2&&r[0].width>60},'Les cartes ont la même largeur']]}},
+
+{n:'Grille', title:'Défi final : la grille du tableau de bord',
+ ctx:`Le tableau de bord grandit : six blocs et une alerte importante. Une grille va tout ranger proprement, comme un tableur.`,
+ todo:[`Sur <code>.tableau</code> : <code>display: grid;</code>.`,`Crée trois colonnes égales avec <code>grid-template-columns: repeat(3, 1fr);</code> et un <code>gap</code> de 16px.`,`L'alerte (<code>.alerte</code>) doit prendre toute la largeur de la grille : <code>grid-column: 1 / -1;</code>.`],
+ learn:`<p><b>CSS Grid</b> découpe un élément en colonnes et en lignes. <code>1fr</code> veut dire « une part de l'espace libre » : <code>repeat(3, 1fr)</code> fait trois colonnes égales. <code>grid-column: 1 / -1</code> étire un élément de la première à la dernière ligne de colonne.</p>`,
+ ex:`.galerie {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 10px;\n}\n.banniere {\n  grid-column: 1 / -1;\n}`,
+ h:`<h1>Tableau de bord</h1>\n<div class="tableau">\n  <div class="bloc alerte">3 factures sont en retard de paiement</div>\n  <div class="bloc">À vérifier<strong>5</strong></div>\n  <div class="bloc">À valider<strong>4</strong></div>\n  <div class="bloc">À payer<strong>7</strong></div>\n  <div class="bloc">Payées ce mois<strong>21</strong></div>\n  <div class="bloc">Notes de frais<strong>6</strong></div>\n  <div class="bloc">Fournisseurs<strong>14</strong></div>\n</div>`,
+ start:`body { font-family: Arial, sans-serif; background-color: #f4f4f2; }\n.bloc { background-color: white; border-radius: 12px; padding: 16px; }\n.bloc strong { display: block; font-size: 32px; }\n.alerte { background-color: #e6261f; color: white; font-weight: bold; }\n\n.tableau {\n  \n}\n\n.alerte {\n  \n}\n`,
+ sol:`body { font-family: Arial, sans-serif; background-color: #f4f4f2; }\n.bloc { background-color: white; border-radius: 12px; padding: 16px; }\n.bloc strong { display: block; font-size: 32px; }\n.alerte { background-color: #e6261f; color: white; font-weight: bold; }\n\n.tableau {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n\n.alerte {\n  grid-column: 1 / -1;\n}\n`,
+ hint:`Si l'alerte ne s'étire pas, vérifie que <code>grid-column</code> est bien dans la règle <code>.alerte</code> et que la grille a ses colonnes.`,
+ check:c=>{const t=()=>c.$('.tableau');return[[()=>c.cs(t()).display==='grid','.tableau utilise display: grid'],[()=>c.cs(t()).gridTemplateColumns.trim().split(/\s+/).length===3,'La grille a trois colonnes'],[()=>{const b=c.$$('.bloc:not(.alerte)').map(e=>e.getBoundingClientRect());return Math.abs(b[0].width-b[2].width)<2&&Math.abs(b[0].top-b[2].top)<1},'Les colonnes ont la même largeur'],[()=>px(c.cs(t()).columnGap)===16,'L’espace entre les blocs est de 16px'],[()=>Math.abs(c.$('.alerte').getBoundingClientRect().width-t().getBoundingClientRect().width)<2,'L’alerte prend toute la largeur']]}}
+];
+
+/* ---------- exercices : JavaScript ---------- */
+const FACT = `const factures = [\n  { numero: "F-001", fournisseur: "Papeterie Dupont", montant: 120, payee: true },\n  { numero: "F-002", fournisseur: "Imprim'Express", montant: 850, payee: false },\n  { numero: "F-003", fournisseur: "Café Bonheur", montant: 64.5, payee: false },\n  { numero: "F-004", fournisseur: "Papeterie Dupont", montant: 45.9, payee: true },\n  { numero: "F-005", fournisseur: "Imprim'Express", montant: 1200, payee: false }\n];\n`;
+const TEST = [{numero:'A-1',fournisseur:'Alpha',montant:10,payee:false},{numero:'A-2',fournisseur:'Beta',montant:5,payee:true},{numero:'A-3',fournisseur:'Alpha',montant:2.5,payee:false},{numero:'A-4',fournisseur:'Gamma',montant:30,payee:true},{numero:'A-5',fournisseur:'Beta',montant:7,payee:false}];
+const fn = (c,name) => typeof c.w[name] === 'function';
+const JS = [
+{n:'Console', title:'Dire bonjour',
+ ctx:`Le JavaScript fait des calculs et réagit aux clics. Pour voir ce qu'il fait, il écrit dans la <b>console</b>, la zone noire sous l'éditeur.`,
+ todo:[`Affiche le message <b>Bonjour la compta !</b> dans la console avec <code>console.log()</code>.`],
+ learn:`<p><code>console.log(…)</code> affiche ce qu'on met entre les parenthèses. Un texte doit être entre guillemets : <code>"comme ça"</code>. Chaque instruction se termine par un point-virgule.</p>`,
+ ex:`console.log("Salut !");`,
+ start:`// Les lignes qui commencent par // sont des commentaires.\n// Écris ton code sous cette ligne :\n\n`,
+ sol:`console.log("Bonjour la compta !");`,
+ hint:`Vérifie les guillemets au début et à la fin du texte, et les parenthèses.`,
+ check:c=>[[()=>c.logs.some(l=>norm(l).includes('bonjour la compta')),'La console affiche « Bonjour la compta ! »']]},
+
+{n:'Variables', title:'Ranger les infos dans des variables',
+ ctx:`Une variable, c'est une boîte avec une étiquette : on y range une valeur pour la réutiliser plus tard. Range les infos d'une facture.`,
+ todo:[`Crée une variable <code>fournisseur</code> qui contient le texte <b>Papeterie Dupont</b>.`,`Crée une variable <code>montant</code> qui contient le nombre <b>120</b>.`,`Affiche les deux variables dans la console.`],
+ learn:`<p><code>let nom = valeur;</code> crée une variable. Un texte s'écrit entre guillemets, un nombre sans guillemets. Pour afficher la valeur, on écrit le nom de la variable <b>sans</b> guillemets : <code>console.log(nom);</code>.</p>`,
+ ex:`let ville = "Lyon";\nlet habitants = 520000;\nconsole.log(ville);\nconsole.log(habitants);`,
+ start:`// 1. Crée la variable fournisseur\n\n// 2. Crée la variable montant\n\n// 3. Affiche-les dans la console\n`,
+ sol:`let fournisseur = "Papeterie Dupont";\nlet montant = 120;\n\nconsole.log(fournisseur);\nconsole.log(montant);`,
+ hint:`<code>console.log(fournisseur)</code> affiche le contenu de la variable. <code>console.log("fournisseur")</code> affiche juste le mot « fournisseur ».`,
+ check:c=>[[()=>/\b(let|const|var)\s+fournisseur\s*=/.test(c.src),'La variable fournisseur est créée'],[()=>/\b(let|const|var)\s+montant\s*=\s*120\b/.test(c.src),'La variable montant vaut 120 (un nombre, sans guillemets)'],[()=>c.logs.some(l=>/papeterie dupont/i.test(l)),'La console affiche Papeterie Dupont'],[()=>c.logs.some(l=>l.trim()==='120'),'La console affiche 120'],[()=>/console\.log\(\s*fournisseur\s*\)/.test(c.src),'Tu affiches la variable, pas le texte recopié']]},
+
+{n:'Calculs', title:'Calculer la TVA',
+ ctx:`Sur une facture, il y a le prix <b>HT</b> (hors taxes) et le prix <b>TTC</b> (toutes taxes comprises). La différence, c'est la TVA : ici 20 % du prix HT.`,
+ todo:[`Calcule la TVA : <code>montantHT</code> multiplié par <code>tauxTVA</code>.`,`Calcule le montant TTC : le montant HT plus la TVA.`,`Ne tape pas les résultats à la main : le calcul doit utiliser les variables.`],
+ learn:`<p>JavaScript calcule avec <code>+</code>, <code>-</code>, <code>*</code> (multiplier) et <code>/</code> (diviser). On peut calculer avec des variables : <code>let total = prix * quantite;</code>.</p>`,
+ ex:`let prix = 8;\nlet quantite = 3;\nlet total = prix * quantite;\nconsole.log(total); // 24`,
+ start:`let montantHT = 250;\nlet tauxTVA = 0.2; // 20 %\n\n// Remplace les 0 par tes calculs\nlet tva = 0;\nlet montantTTC = 0;\n\nconsole.log("TVA :", tva);\nconsole.log("TTC :", montantTTC);`,
+ sol:`let montantHT = 250;\nlet tauxTVA = 0.2; // 20 %\n\nlet tva = montantHT * tauxTVA;\nlet montantTTC = montantHT + tva;\n\nconsole.log("TVA :", tva);\nconsole.log("TTC :", montantTTC);`,
+ hint:`<code>let tva = montantHT * tauxTVA;</code> puis utilise <code>tva</code> dans le calcul du TTC.`,
+ check:c=>[[()=>c.logs.some(l=>/tva\s*:\s*50\b/i.test(l)),'La TVA calculée est de 50'],[()=>c.logs.some(l=>/ttc\s*:\s*300\b/i.test(l)),'Le montant TTC est de 300'],[()=>!/=\s*(50|300)\s*;/.test(c.src),'Les résultats sont calculés, pas écrits à la main']]},
+
+{n:'Fonctions', title:'Une fonction pour le TTC',
+ ctx:`Calculer le TTC, le service compta le fait cent fois par jour. Plutôt que de réécrire le calcul, on le range dans une <b>fonction</b> réutilisable.`,
+ todo:[`Complète la fonction <code>calculerTTC(montantHT)</code> pour qu'elle <b>renvoie</b> le montant TTC (TVA à 20 %).`,`Par exemple <code>calculerTTC(100)</code> doit renvoyer 120.`],
+ learn:`<p>Une fonction reçoit des valeurs (les <b>paramètres</b>, entre parenthèses) et peut renvoyer un résultat avec <code>return</code>. On l'appelle en écrivant son nom suivi de parenthèses.</p>`,
+ ex:`function doubler(nombre) {\n  return nombre * 2;\n}\nconsole.log(doubler(21)); // 42`,
+ start:`function calculerTTC(montantHT) {\n  // renvoie le montant TTC\n  return 0;\n}\n\nconsole.log(calculerTTC(100));\nconsole.log(calculerTTC(250));`,
+ sol:`function calculerTTC(montantHT) {\n  return montantHT * 1.2;\n}\n\nconsole.log(calculerTTC(100));\nconsole.log(calculerTTC(250));`,
+ hint:`Ajouter 20 %, c'est multiplier par 1.2 (avec un point, pas une virgule).`,
+ check:c=>[[()=>fn(c,'calculerTTC'),'La fonction calculerTTC existe'],[()=>near(c.w.calculerTTC(100),120),'calculerTTC(100) renvoie 120'],[()=>near(c.w.calculerTTC(50),60),'calculerTTC(50) renvoie 60'],[()=>near(c.w.calculerTTC(0),0),'calculerTTC(0) renvoie 0']]},
+
+{n:'Conditions', title:'Payée, partielle ou impayée ?',
+ ctx:`Quand un client paie, il ne paie pas toujours tout. La fonction doit dire où en est la facture en comparant ce qui a été payé à ce qui est dû.`,
+ todo:[`Si <code>montantPaye</code> est supérieur ou égal à <code>montantDu</code> : renvoie <code>"Payée"</code>.`,`Sinon, si <code>montantPaye</code> est plus grand que 0 : renvoie <code>"Partielle"</code>.`,`Sinon : renvoie <code>"Impayée"</code>.`],
+ learn:`<p><code>if</code> exécute un bloc seulement si la condition est vraie. On enchaîne avec <code>else if</code> et <code>else</code>. Pour comparer : <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>===</code> (égal).</p>`,
+ ex:`function meteo(degres) {\n  if (degres >= 25) {\n    return "Chaud";\n  } else if (degres > 10) {\n    return "Doux";\n  } else {\n    return "Froid";\n  }\n}`,
+ start:`function statutFacture(montantPaye, montantDu) {\n  // Écris tes conditions ici\n\n}\n\nconsole.log(statutFacture(120, 120)); // Payée\nconsole.log(statutFacture(50, 120));  // Partielle\nconsole.log(statutFacture(0, 120));   // Impayée`,
+ sol:`function statutFacture(montantPaye, montantDu) {\n  if (montantPaye >= montantDu) {\n    return "Payée";\n  } else if (montantPaye > 0) {\n    return "Partielle";\n  } else {\n    return "Impayée";\n  }\n}\n\nconsole.log(statutFacture(120, 120)); // Payée\nconsole.log(statutFacture(50, 120));  // Partielle\nconsole.log(statutFacture(0, 120));   // Impayée`,
+ hint:`L'ordre compte : teste d'abord le cas « Payée », puis « Partielle », et mets « Impayée » dans le <code>else</code> final.`,
+ check:c=>[[()=>fn(c,'statutFacture'),'La fonction statutFacture existe'],[()=>norm(c.w.statutFacture(200,200))==='payee','Tout payé : « Payée »'],[()=>norm(c.w.statutFacture(250,200))==='payee','Payé en trop : « Payée » aussi'],[()=>norm(c.w.statutFacture(80,200))==='partielle','Une partie payée : « Partielle »'],[()=>norm(c.w.statutFacture(0,200))==='impayee','Rien payé : « Impayée »']]},
+
+{n:'Boucles', title:'Le total de la semaine',
+ ctx:`Lundi matin, le chef veut savoir combien représentent toutes les factures reçues la semaine dernière. Les montants sont rangés dans un <b>tableau</b>.`,
+ todo:[`Complète <code>totalFactures(liste)</code> : parcours la liste avec une boucle et additionne chaque montant.`,`La fonction renvoie le total (0 si la liste est vide).`],
+ learn:`<p>Un tableau range plusieurs valeurs : <code>[10, 20, 30]</code>. La boucle <code>for (const x of liste)</code> passe sur chaque valeur, l'une après l'autre. <code>total += x</code> veut dire « ajoute x au total ».</p>`,
+ ex:`const notes = [12, 15, 9];\nlet somme = 0;\nfor (const note of notes) {\n  somme += note;\n}\nconsole.log(somme); // 36`,
+ start:`const montants = [120, 45.5, 300, 80];\n\nfunction totalFactures(liste) {\n  let total = 0;\n  // Parcours la liste et ajoute chaque montant au total\n\n  return total;\n}\n\nconsole.log(totalFactures(montants)); // 545.5`,
+ sol:`const montants = [120, 45.5, 300, 80];\n\nfunction totalFactures(liste) {\n  let total = 0;\n  for (const montant of liste) {\n    total += montant;\n  }\n  return total;\n}\n\nconsole.log(totalFactures(montants)); // 545.5`,
+ hint:`La boucle va <b>entre</b> <code>let total = 0;</code> et <code>return total;</code>. Utilise <code>liste</code> (le paramètre), pas <code>montants</code>.`,
+ check:c=>[[()=>fn(c,'totalFactures'),'La fonction totalFactures existe'],[()=>near(c.w.totalFactures([120,45.5,300,80]),545.5),'Le total de la semaine est 545.5'],[()=>near(c.w.totalFactures([10,20,5]),35),'Ça marche aussi avec une autre liste'],[()=>near(c.w.totalFactures([]),0),'Une liste vide donne 0']]},
+
+{n:'Objets', title:'La fiche d’une facture',
+ ctx:`Une facture a plusieurs informations : un numéro, un fournisseur, un montant. Un <b>objet</b> les regroupe toutes dans une seule variable.`,
+ todo:[`Complète <code>resumer(facture)</code> pour qu'elle renvoie une phrase comme : <b>Facture F-2026-001 : Papeterie Dupont, 120 € HT</b>.`,`Utilise les propriétés de l'objet reçu (<code>facture.numero</code>…) : la fonction doit marcher pour n'importe quelle facture.`],
+ learn:`<p>Un objet s'écrit entre accolades : <code>{ cle: valeur, … }</code>. On lit une propriété avec un point : <code>eleve.prenom</code>. Les <b>gabarits</b> entre accents graves <code>\`…\`</code> insèrent des valeurs avec <code>\${…}</code>.</p>`,
+ ex:`const eleve = { prenom: "Lina", age: 15 };\nconsole.log(\`\${eleve.prenom} a \${eleve.age} ans\`);\n// Lina a 15 ans`,
+ start:`const facture = {\n  numero: "F-2026-001",\n  fournisseur: "Papeterie Dupont",\n  montantHT: 120\n};\n\nfunction resumer(f) {\n  // renvoie la phrase\n  return "";\n}\n\nconsole.log(resumer(facture));`,
+ sol:`const facture = {\n  numero: "F-2026-001",\n  fournisseur: "Papeterie Dupont",\n  montantHT: 120\n};\n\nfunction resumer(f) {\n  return \`Facture \${f.numero} : \${f.fournisseur}, \${f.montantHT} € HT\`;\n}\n\nconsole.log(resumer(facture));`,
+ hint:`Dans la fonction, l'objet s'appelle <code>f</code> : écris <code>f.numero</code>, <code>f.fournisseur</code> et <code>f.montantHT</code>. L'accent grave s'obtient avec AltGr + 7 sur un clavier français.`,
+ check:c=>[[()=>fn(c,'resumer'),'La fonction resumer existe'],[()=>nosp(c.w.resumer({numero:'F-2026-001',fournisseur:'Papeterie Dupont',montantHT:120}))===nosp('Facture F-2026-001 : Papeterie Dupont, 120 € HT'),'La phrase est juste pour la facture F-2026-001'],[()=>nosp(c.w.resumer({numero:'F-2026-009',fournisseur:'InfoPlus',montantHT:260}))===nosp('Facture F-2026-009 : InfoPlus, 260 € HT'),'Elle marche aussi pour une autre facture']]},
+
+{n:'Filtrer', title:'Trouver les factures impayées',
+ ctx:`Fin du mois : il faut relancer les factures pas encore payées. Plutôt que de chercher à la main, on laisse JavaScript filtrer la liste.`,
+ todo:[`Complète <code>impayees(liste)</code> : elle renvoie seulement les factures dont <code>payee</code> vaut <code>false</code>. Utilise <code>filter</code>.`,`Complète <code>numeros(liste)</code> : elle renvoie un tableau avec seulement les numéros. Utilise <code>map</code>.`],
+ learn:`<p><code>liste.filter(x =&gt; condition)</code> garde les éléments pour lesquels la condition est vraie. <code>liste.map(x =&gt; valeur)</code> transforme chaque élément. La flèche <code>=&gt;</code> écrit une petite fonction en une ligne.</p>`,
+ ex:`const ages = [12, 17, 25, 40];\nconst majeurs = ages.filter(a => a >= 18);   // [25, 40]\nconst doubles = ages.map(a => a * 2);        // [24, 34, 50, 80]`,
+ start:FACT+`\nfunction impayees(liste) {\n  // garde les factures non payées\n  return liste;\n}\n\nfunction numeros(liste) {\n  // renvoie seulement les numéros\n  return [];\n}\n\nconsole.log(numeros(impayees(factures)));`,
+ sol:FACT+`\nfunction impayees(liste) {\n  return liste.filter(f => f.payee === false);\n}\n\nfunction numeros(liste) {\n  return liste.map(f => f.numero);\n}\n\nconsole.log(numeros(impayees(factures)));`,
+ hint:`<code>liste.filter(f =&gt; !f.payee)</code> garde les factures non payées. Le <code>!</code> veut dire « pas ».`,
+ check:c=>[[()=>fn(c,'impayees')&&fn(c,'numeros'),'Les fonctions impayees et numeros existent'],[()=>{const r=c.w.impayees(TEST);return r.length===3&&r.every(f=>f.payee===false)},'impayees garde seulement les factures non payées'],[()=>JSON.stringify(c.w.numeros(TEST))==='["A-1","A-2","A-3","A-4","A-5"]','numeros renvoie la liste des numéros'],[()=>c.logs.some(l=>l.includes('F-002')&&l.includes('F-005')&&!l.includes('F-001')),'La console affiche F-002, F-003 et F-005']]},
+
+{n:'Bouton', title:'Une calculette dans la page',
+ ctx:`Le JavaScript peut aussi modifier la page. On va créer une petite calculette : on tape un montant HT, on clique, et le TTC s'affiche.`,
+ todo:[`Quand on clique sur le bouton, lis le montant tapé dans le champ.`,`Calcule le TTC (TVA à 20 %).`,`Affiche le résultat dans la zone <code>resultat</code>, avec <code>textContent</code>.`],
+ learn:`<p><code>document.getElementById("id")</code> récupère un élément de la page. <code>addEventListener("click", …)</code> lance une fonction à chaque clic. La valeur d'un champ est du texte : <code>Number(champ.value)</code> la transforme en nombre. <code>element.textContent = …</code> change le texte affiché.</p>`,
+ ex:`const bouton = document.getElementById("ok");\nbouton.addEventListener("click", function () {\n  document.getElementById("msg").textContent = "Cliqué !";\n});`,
+ h:`<label for="montant">Montant HT (€)</label>\n<input id="montant" type="number" value="100">\n<button id="calculer">Calculer le TTC</button>\n<p>Montant TTC : <strong id="resultat">?</strong> €</p>`,
+ start:`const champ = document.getElementById("montant");\nconst bouton = document.getElementById("calculer");\nconst resultat = document.getElementById("resultat");\n\nbouton.addEventListener("click", function () {\n  // 1. Lis la valeur du champ avec Number(champ.value)\n  // 2. Calcule le TTC\n  // 3. Affiche-le dans resultat.textContent\n});`,
+ sol:`const champ = document.getElementById("montant");\nconst bouton = document.getElementById("calculer");\nconst resultat = document.getElementById("resultat");\n\nbouton.addEventListener("click", function () {\n  const ht = Number(champ.value);\n  const ttc = ht * 1.2;\n  resultat.textContent = ttc.toFixed(2);\n});`,
+ hint:`Tout se passe <b>dans</b> la fonction du clic. Essaie dans l'aperçu : tape un montant et clique sur le bouton.`,
+ check:c=>{const go=v=>{c.$('#montant').value=v;c.$('#calculer').click();return parseFloat(c.$('#resultat').textContent.replace(',','.'))};return[[()=>/addEventListener/.test(c.src),'Le bouton écoute les clics'],[()=>near(go('100'),120),'100 € HT donne 120 € TTC'],[()=>near(go('45'),54),'45 € HT donne 54 € TTC'],[()=>near(go('0'),0),'0 € HT donne 0 € TTC']]}},
+
+{n:'Regrouper', title:'Défi final : le bilan par fournisseur',
+ ctx:`Le directeur financier veut savoir combien Studio Kiwi a dépensé chez chaque fournisseur, et lequel coûte le plus cher. À toi de jouer, c'est la dernière station JavaScript !`,
+ todo:[`<code>totalParFournisseur(liste)</code> renvoie un objet : pour chaque nom de fournisseur, la somme de ses montants. Exemple : <code>{ "Papeterie Dupont": 165.9, … }</code>.`,`<code>plusGrosFournisseur(liste)</code> renvoie le nom du fournisseur qui a le plus gros total.`],
+ learn:`<p>On peut ajouter une propriété à un objet avec des crochets : <code>totaux[nom] = 0</code>. Si la propriété n'existe pas encore, sa valeur est <code>undefined</code>. <code>Object.entries(objet)</code> donne la liste des paires <code>[clé, valeur]</code>, qu'on peut parcourir avec une boucle.</p>`,
+ ex:`const votes = {};\nfor (const v of ["pomme", "kiwi", "pomme"]) {\n  if (votes[v] === undefined) votes[v] = 0;\n  votes[v] += 1;\n}\nconsole.log(votes); // { pomme: 2, kiwi: 1 }`,
+ start:FACT+`\nfunction totalParFournisseur(liste) {\n  const totaux = {};\n  // remplis l'objet totaux\n\n  return totaux;\n}\n\nfunction plusGrosFournisseur(liste) {\n  // utilise totalParFournisseur puis cherche le plus grand total\n\n}\n\nconsole.log(totalParFournisseur(factures));\nconsole.log(plusGrosFournisseur(factures));`,
+ sol:FACT+`\nfunction totalParFournisseur(liste) {\n  const totaux = {};\n  for (const f of liste) {\n    if (totaux[f.fournisseur] === undefined) {\n      totaux[f.fournisseur] = 0;\n    }\n    totaux[f.fournisseur] += f.montant;\n  }\n  return totaux;\n}\n\nfunction plusGrosFournisseur(liste) {\n  const totaux = totalParFournisseur(liste);\n  let meilleur = null;\n  let max = -Infinity;\n  for (const [nom, total] of Object.entries(totaux)) {\n    if (total > max) {\n      max = total;\n      meilleur = nom;\n    }\n  }\n  return meilleur;\n}\n\nconsole.log(totalParFournisseur(factures));\nconsole.log(plusGrosFournisseur(factures));`,
+ hint:`Pour chaque facture : si le fournisseur n'est pas encore dans <code>totaux</code>, mets-le à 0, puis ajoute le montant. Pour le plus gros, garde en mémoire le meilleur total vu jusqu'ici.`,
+ check:c=>[[()=>fn(c,'totalParFournisseur'),'La fonction totalParFournisseur existe'],[()=>{const r=c.w.totalParFournisseur(TEST);return Object.keys(r).length===3&&near(r.Alpha,12.5)&&near(r.Beta,12)&&near(r.Gamma,30)},'Les totaux par fournisseur sont justes'],[()=>{const r=c.w.totalParFournisseur(FAC5);return near(r['Papeterie Dupont'],165.9)&&near(r["Imprim'Express"],2050)},'Avec les factures de Studio Kiwi aussi'],[()=>fn(c,'plusGrosFournisseur'),'La fonction plusGrosFournisseur existe'],[()=>c.w.plusGrosFournisseur(TEST)==='Gamma','Elle trouve le fournisseur le plus cher'],[()=>c.w.plusGrosFournisseur(FAC5)==="Imprim'Express","Chez Studio Kiwi, c'est Imprim'Express"]]}
+];
+const FAC5 = [{fournisseur:'Papeterie Dupont',montant:120},{fournisseur:"Imprim'Express",montant:850},{fournisseur:'Café Bonheur',montant:64.5},{fournisseur:'Papeterie Dupont',montant:45.9},{fournisseur:"Imprim'Express",montant:1200}];
+
+/* ---------- exercices : PostgreSQL ---------- */
+const SEED = `DROP TABLE IF EXISTS factures, fournisseurs CASCADE;
+CREATE TABLE fournisseurs (id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, nom TEXT NOT NULL, ville TEXT);
+CREATE TABLE factures (id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, numero TEXT UNIQUE NOT NULL, fournisseur_id INT REFERENCES fournisseurs(id), date_facture DATE, montant_ht NUMERIC(10,2), taux_tva NUMERIC(4,1), payee BOOLEAN DEFAULT false);
+INSERT INTO fournisseurs (nom, ville) VALUES ('Papeterie Dupont','Lyon'),('Imprim''Express','Nantes'),('Café Bonheur','Paris'),('Transports Rapido','Lille'),('InfoPlus','Paris');
+INSERT INTO factures (numero, fournisseur_id, date_facture, montant_ht, taux_tva, payee) VALUES
+('F-2026-001',1,'2026-01-05',120.00,20,true),('F-2026-002',2,'2026-01-12',850.00,20,true),('F-2026-003',3,'2026-01-20',64.50,10,false),('F-2026-004',5,'2026-02-02',1490.00,20,false),('F-2026-005',4,'2026-02-10',320.00,20,true),
+('F-2026-006',1,'2026-02-18',45.90,20,false),('F-2026-007',2,'2026-03-01',1200.00,20,false),('F-2026-008',3,'2026-03-07',38.00,10,true),('F-2026-009',5,'2026-03-15',260.00,20,false),('F-2026-010',4,'2026-03-22',575.00,20,false);`;
+const SQL = [
+{n:'SELECT', title:'Afficher tous les fournisseurs',
+ ctx:`Les données de Studio Kiwi sont rangées dans une <b>base de données</b> PostgreSQL : des tables, comme des feuilles de tableur. Pour lire une table, on écrit une <b>requête</b>.`,
+ todo:[`Affiche toutes les colonnes et toutes les lignes de la table <code>fournisseurs</code>.`],
+ learn:`<p><code>SELECT</code> veut dire « montre-moi », <code>*</code> veut dire « toutes les colonnes » et <code>FROM</code> indique la table. Une requête se termine par un point-virgule. Les majuscules ne sont pas obligatoires, mais elles aident à lire.</p>`,
+ ex:`SELECT * FROM eleves;`,
+ start:`-- Écris ta requête sous cette ligne\n\n`, sol:`SELECT * FROM fournisseurs;`,
+ hint:`Trois mots : <code>SELECT</code>, l'étoile, puis <code>FROM</code> et le nom de la table.`},
+
+{n:'Colonnes', title:'Choisir ses colonnes',
+ ctx:`La table <code>factures</code> a beaucoup de colonnes. Le comptable veut seulement le numéro, la date et le montant.`,
+ todo:[`Affiche les colonnes <code>numero</code>, <code>date_facture</code> et <code>montant_ht</code> de la table <code>factures</code>, dans cet ordre.`],
+ learn:`<p>À la place de <code>*</code>, on écrit le nom des colonnes voulues, séparées par des virgules. Elles s'affichent dans l'ordre où on les écrit.</p>`,
+ ex:`SELECT prenom, classe FROM eleves;`,
+ start:`SELECT * FROM factures;`, sol:`SELECT numero, date_facture, montant_ht FROM factures;`,
+ hint:`Remplace l'étoile par les trois noms de colonnes, avec une virgule entre chaque.`},
+
+{n:'WHERE texte', title:'Les fournisseurs parisiens',
+ ctx:`Un coursier passe à Paris demain : il peut déposer des documents chez les fournisseurs de la ville. Lesquels ?`,
+ todo:[`Affiche le <code>nom</code> des fournisseurs dont la <code>ville</code> est <b>Paris</b>.`],
+ learn:`<p><code>WHERE</code> filtre les lignes : seules celles qui respectent la condition sont gardées. En SQL, un texte s'écrit entre <b>apostrophes</b> simples : <code>'Paris'</code>.</p>`,
+ ex:`SELECT prenom FROM eleves WHERE classe = '2nde B';`,
+ start:`SELECT nom FROM fournisseurs\n`, sol:`SELECT nom FROM fournisseurs WHERE ville = 'Paris';`,
+ hint:`Ajoute <code>WHERE ville = 'Paris'</code> avant le point-virgule. Attention à la majuscule de Paris.`},
+
+{n:'Trier', title:'Les grosses factures d’abord',
+ ctx:`Le directeur veut vérifier lui-même les grosses dépenses : toutes les factures de plus de 500 € HT, de la plus chère à la moins chère.`,
+ todo:[`Affiche <code>numero</code> et <code>montant_ht</code> des factures dont le montant HT est <b>supérieur à 500</b>.`,`Trie-les du plus grand montant au plus petit.`],
+ learn:`<p>Pour les nombres, on compare avec <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (sans apostrophes). <code>ORDER BY colonne</code> trie du plus petit au plus grand ; ajoute <code>DESC</code> pour l'ordre inverse. <code>ORDER BY</code> se place après <code>WHERE</code>.</p>`,
+ ex:`SELECT prenom, note FROM resultats\nWHERE note >= 10\nORDER BY note DESC;`,
+ start:`SELECT numero, montant_ht\nFROM factures\n`, sol:`SELECT numero, montant_ht\nFROM factures\nWHERE montant_ht > 500\nORDER BY montant_ht DESC;`, ord:true,
+ hint:`L'ordre des mots-clés compte : <code>SELECT … FROM … WHERE … ORDER BY …</code>.`},
+
+{n:'AND, LIMIT', title:'Les 3 plus vieilles factures impayées',
+ ctx:`Certaines factures attendent depuis trop longtemps. Il faut payer en priorité les trois plus anciennes qui ne sont pas encore réglées.`,
+ todo:[`Affiche <code>numero</code>, <code>date_facture</code> et <code>montant_ht</code> des factures non payées (<code>payee = false</code>).`,`Trie-les de la plus ancienne à la plus récente.`,`Garde seulement les 3 premières avec <code>LIMIT</code>.`],
+ learn:`<p>Une colonne <code>BOOLEAN</code> vaut <code>true</code> (vrai) ou <code>false</code> (faux). On combine plusieurs conditions avec <code>AND</code> (et) ou <code>OR</code> (ou). <code>LIMIT 3</code>, tout à la fin, garde seulement les 3 premières lignes.</p>`,
+ ex:`SELECT prenom FROM eleves\nWHERE delegue = true AND classe = '2nde B'\nORDER BY prenom\nLIMIT 2;`,
+ start:`SELECT numero, date_facture, montant_ht\nFROM factures\n`, sol:`SELECT numero, date_facture, montant_ht\nFROM factures\nWHERE payee = false\nORDER BY date_facture\nLIMIT 3;`, ord:true,
+ hint:`Les dates se trient comme des nombres : la plus ancienne est la plus « petite ». Pas besoin de <code>DESC</code>.`},
+
+{n:'Calculs', title:'Calculer le TTC',
+ ctx:`La base ne stocke que le montant HT et le taux de TVA (20 ou 10 %). On veut voir le montant TTC de chaque facture, calculé par PostgreSQL.`,
+ todo:[`Affiche <code>numero</code>, <code>montant_ht</code> et une colonne calculée nommée <code>montant_ttc</code>.`,`Formule : <code>montant_ht * (1 + taux_tva / 100)</code>, arrondie à 2 décimales avec <code>ROUND(…, 2)</code>.`],
+ learn:`<p>On peut calculer directement dans le <code>SELECT</code> avec <code>+ - * /</code>. <code>AS</code> donne un nom à la colonne calculée. <code>ROUND(valeur, 2)</code> arrondit à deux chiffres après la virgule.</p>`,
+ ex:`SELECT produit, ROUND(prix * 0.9, 2) AS prix_solde\nFROM catalogue;`,
+ start:`SELECT numero, montant_ht\nFROM factures;`, sol:`SELECT numero,\n       montant_ht,\n       ROUND(montant_ht * (1 + taux_tva / 100), 2) AS montant_ttc\nFROM factures;`,
+ hint:`Ajoute une virgule après <code>montant_ht</code>, puis <code>ROUND(…, 2) AS montant_ttc</code>. Compte bien les parenthèses.`},
+
+{n:'INSERT, UPDATE', title:'Enregistrer une facture reçue',
+ ctx:`Le courrier du jour apporte une nouvelle facture, et le Café Bonheur vient d'être payé. Il faut mettre la base à jour. (Pas de panique : la base revient à son état de départ à chaque exécution.)`,
+ todo:[`Ajoute la facture <b>F-2026-011</b> : fournisseur n°1, datée du <code>'2026-04-02'</code>, 89.90 € HT, TVA 20, non payée.`,`Marque la facture <b>F-2026-003</b> comme payée.`,`Termine par un <code>SELECT</code> pour vérifier tes changements.`],
+ learn:`<p><code>INSERT INTO table (colonnes) VALUES (valeurs);</code> ajoute une ligne. <code>UPDATE table SET colonne = valeur WHERE condition;</code> modifie des lignes. Attention : sans <code>WHERE</code>, <code>UPDATE</code> modifie <b>toutes</b> les lignes !</p>`,
+ ex:`INSERT INTO eleves (prenom, classe) VALUES ('Lina', '2nde B');\nUPDATE eleves SET classe = '1re A' WHERE prenom = 'Lina';`,
+ start:`-- 1. Ajoute la facture F-2026-011\nINSERT INTO factures (numero, fournisseur_id, date_facture, montant_ht, taux_tva, payee)\nVALUES ( );\n\n-- 2. Marque F-2026-003 comme payée\n\n\n-- 3. Vérifie\nSELECT * FROM factures ORDER BY numero;`,
+ sol:`INSERT INTO factures (numero, fournisseur_id, date_facture, montant_ht, taux_tva, payee)\nVALUES ('F-2026-011', 1, '2026-04-02', 89.90, 20, false);\n\nUPDATE factures SET payee = true WHERE numero = 'F-2026-003';\n\nSELECT * FROM factures ORDER BY numero;`,
+ verify:`SELECT numero, fournisseur_id, date_facture, montant_ht, taux_tva, payee FROM factures ORDER BY numero`, ord:true,
+ hint:`Les valeurs se mettent dans le même ordre que les colonnes. Le numéro et la date sont du texte (avec apostrophes), les montants et <code>false</code> n'en ont pas.`},
+
+{n:'GROUP BY', title:'Combien par fournisseur ?',
+ ctx:`Pour négocier des remises, la direction veut connaître, pour chaque fournisseur, le nombre de factures et le total dépensé.`,
+ todo:[`Pour chaque <code>fournisseur_id</code>, affiche le nombre de factures (<code>COUNT(*)</code>) et la somme des <code>montant_ht</code> (<code>SUM</code>).`,`Nomme les colonnes <code>nb_factures</code> et <code>total_ht</code>.`,`Trie du plus gros total au plus petit.`],
+ learn:`<p>Les fonctions d'<b>agrégat</b> résument plusieurs lignes en une : <code>COUNT(*)</code> compte, <code>SUM(col)</code> additionne, <code>AVG(col)</code> fait la moyenne. Avec <code>GROUP BY col</code>, le calcul est fait séparément pour chaque valeur de la colonne.</p>`,
+ ex:`SELECT classe, COUNT(*) AS nb, AVG(note) AS moyenne\nFROM resultats\nGROUP BY classe\nORDER BY moyenne DESC;`,
+ start:`SELECT fournisseur_id\nFROM factures\n`, sol:`SELECT fournisseur_id,\n       COUNT(*) AS nb_factures,\n       SUM(montant_ht) AS total_ht\nFROM factures\nGROUP BY fournisseur_id\nORDER BY total_ht DESC;`, ord:true,
+ hint:`<code>GROUP BY fournisseur_id</code> se place après <code>FROM factures</code> et avant <code>ORDER BY</code>.`},
+
+{n:'JOIN', title:'Le nom plutôt que le numéro',
+ ctx:`Dans la table <code>factures</code>, le fournisseur n'est qu'un numéro (<code>fournisseur_id</code>). Son nom est dans l'autre table. Il faut <b>joindre</b> les deux tables.`,
+ todo:[`Affiche le <code>numero</code> de chaque facture, le <code>nom</code> de son fournisseur et son <code>montant_ht</code>.`,`Relie les tables avec <code>JOIN … ON factures.fournisseur_id = fournisseurs.id</code>.`,`Trie par numéro de facture.`],
+ learn:`<p><code>JOIN</code> colle les lignes de deux tables quand la condition <code>ON</code> est vraie. Quand deux tables ont une colonne de même nom (comme <code>id</code>), on précise la table : <code>fournisseurs.id</code>.</p>`,
+ ex:`SELECT eleves.prenom, classes.salle\nFROM eleves\nJOIN classes ON eleves.classe_id = classes.id;`,
+ start:`SELECT factures.numero, fournisseurs.nom, factures.montant_ht\nFROM factures\n`, sol:`SELECT factures.numero, fournisseurs.nom, factures.montant_ht\nFROM factures\nJOIN fournisseurs ON factures.fournisseur_id = fournisseurs.id\nORDER BY factures.numero;`, ord:true,
+ hint:`Ajoute la ligne <code>JOIN fournisseurs ON factures.fournisseur_id = fournisseurs.id</code> juste après <code>FROM factures</code>.`},
+
+{n:'HAVING', title:'Défi final : à qui doit-on le plus ?',
+ ctx:`Dernière station ! La trésorière veut la liste des fournisseurs à qui Studio Kiwi doit <b>plus de 1 000 € HT</b> en factures impayées, avec leur nom, du plus gros montant au plus petit.`,
+ todo:[`Joins <code>factures</code> et <code>fournisseurs</code>, et garde seulement les factures non payées.`,`Regroupe par nom de fournisseur et calcule le total HT impayé (colonne <code>reste_a_payer</code>).`,`Garde seulement les totaux supérieurs à 1000 avec <code>HAVING</code>, puis trie du plus grand au plus petit.`],
+ learn:`<p><code>WHERE</code> filtre les lignes <b>avant</b> le regroupement ; <code>HAVING</code> filtre les groupes <b>après</b>, sur le résultat d'un agrégat. Ordre complet : <code>SELECT … FROM … JOIN … WHERE … GROUP BY … HAVING … ORDER BY …</code>.</p>`,
+ ex:`SELECT classe, AVG(note) AS moyenne\nFROM resultats\nWHERE matiere = 'Maths'\nGROUP BY classe\nHAVING AVG(note) > 12\nORDER BY moyenne DESC;`,
+ start:`-- À toi de jouer !\n`, sol:`SELECT fournisseurs.nom,\n       SUM(factures.montant_ht) AS reste_a_payer\nFROM factures\nJOIN fournisseurs ON factures.fournisseur_id = fournisseurs.id\nWHERE factures.payee = false\nGROUP BY fournisseurs.nom\nHAVING SUM(factures.montant_ht) > 1000\nORDER BY reste_a_payer DESC;`, ord:true,
+ hint:`Pars de la requête de la station 9, ajoute <code>WHERE</code>, puis <code>GROUP BY fournisseurs.nom</code> et <code>HAVING SUM(…) &gt; 1000</code>.`}
+];
+
+const LINES = [
+  {k:'html', name:'HTML', col:'--red', on:'#fff', mode:'html', list:HTML},
+  {k:'css', name:'CSS', col:'--blue', on:'#fff', mode:'css', list:CSS},
+  {k:'js', name:'JavaScript', col:'--amber', on:'#111', mode:'js', list:JS},
+  {k:'sql', name:'PostgreSQL', col:'--green', on:'#fff', mode:'sql', list:SQL}
+];
+LINES.forEach(L => L.list.forEach((e,i) => { e.id = L.k+'-'+(i+1); e.i = i; e.L = L }));
+const ALL = LINES.flatMap(L => L.list);
+const byId = id => ALL.find(e => e.id === id);
+
+/* ---------- state ---------- */
+let done = new Set(store.get('cc:done', []));
+let cur = null;
+const draftKey = id => 'cc:code:'+id;
+const getCode = e => store.get(draftKey(e.id), e.start);
+
+/* ---------- elements ---------- */
+const E = id => document.getElementById(id);
+const code = E('code'), frame = E('frame'), cons = E('cons'), sqlOut = E('sqlOut'), res = E('res');
+
+/* ---------- map ---------- */
+const svg = E('map');
+function drawMap(){
+  const W = svg.clientWidth || 600, x0 = 18, x1 = W - 22, rowH = 92, top = 64;
+  let s = '';
+  LINES.forEach((L, li) => {
+    const y = top + li*rowH, dy = li % 2 ? -30 : 30;
+    const xb = x0 + (x1-x0) * (0.32 + li*0.08);
+    const pts = [[x0,y],[xb,y],[xb+Math.abs(dy),y+dy],[x1,y+dy]];
+    const seg = []; let tot = 0;
+    for (let i=0;i<3;i++){ const [a,b]=[pts[i],pts[i+1]]; const d=Math.hypot(b[0]-a[0],b[1]-a[1]); seg.push(d); tot+=d }
+    const at = t => { let i=0; while(i<2 && t>seg[i]){ t-=seg[i]; i++ } const [a,b]=[pts[i],pts[i+1]], f=t/seg[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] };
+    const n = L.list.filter(e => done.has(e.id)).length;
+    s += `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(${L.col})" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<text x="${x0-4}" y="${y-24}" font-size="16" font-weight="800" fill="var(--ink)">${L.name}<tspan font-weight="500" fill="var(--mute)" dx="8">${n}/10</tspan></text>`;
+    L.list.forEach((e, i) => {
+      const [cx, cy] = at(2 + i*(tot-4)/9), ok = done.has(e.id), here = cur && cur.id === e.id;
+      s += `<g class="st" data-id="${e.id}" tabindex="0" role="button" aria-label="${L.name}, station ${i+1} : ${esc(e.title)}${ok?' (réussi)':''}"><title>${i+1}. ${esc(e.title)}</title>`
+        + (here ? `<circle cx="${cx}" cy="${cy}" r="19" fill="none" stroke="var(--ink)" stroke-width="3"/>` : '')
+        + `<circle class="d" cx="${cx}" cy="${cy}" r="13" fill="${ok?`var(${L.col})`:'var(--bg)'}" stroke="var(${L.col})" stroke-width="5"/>`
+        + `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${ok?L.on:'var(--ink)'}">${i+1}</text></g>`;
+    });
+  });
+  svg.setAttribute('height', top + 3*rowH + 50);
+  svg.style.height = (top + 3*rowH + 50) + 'px';
+  svg.innerHTML = s;
+}
+svg.addEventListener('click', ev => { const g = ev.target.closest('.st'); if (g) { open(g.dataset.id); scrollWork() } });
+svg.addEventListener('keydown', ev => { const g = ev.target.closest('.st'); if (g && (ev.key==='Enter'||ev.key===' ')) { ev.preventDefault(); open(g.dataset.id); scrollWork() } });
+const scrollWork = () => E('atelier').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+const mapObs = new ResizeObserver(drawMap); mapObs.observe(svg);
+
+/* ---------- progress ---------- */
+function drawProgress(){
+  E('pDone').textContent = done.size;
+  E('pBar').innerHTML = LINES.map(L => `<i style="width:${L.list.filter(e=>done.has(e.id)).length*2.5}%;background:var(${L.col})"></i>`).join('');
+  E('tabs').innerHTML = LINES.map(L => `<button class="tab" style="--lc:var(${L.col});--lon:${L.on}" data-k="${L.k}" aria-pressed="${cur&&cur.L===L}"><span class="dot"></span>${L.name}<span class="n">${L.list.filter(e=>done.has(e.id)).length}/10</span></button>`).join('');
+  if (cur) E('strip').innerHTML = cur.L.list.map((e,i) => `<button class="sb${done.has(e.id)?' done':''}" data-id="${e.id}" aria-current="${e===cur}" title="${i+1}. ${esc(e.title)}" aria-label="Station ${i+1} : ${esc(e.title)}${done.has(e.id)?' (réussi)':''}">${i+1}</button>`).join('');
+  drawMap();
+}
+E('tabs').addEventListener('click', ev => { const b = ev.target.closest('.tab'); if (!b) return; const L = LINES.find(l => l.k === b.dataset.k); open((L.list.find(e => !done.has(e.id)) || L.list[0]).id) });
+E('strip').addEventListener('click', ev => { const b = ev.target.closest('.sb'); if (b) open(b.dataset.id) });
+
+/* ---------- open exercise ---------- */
+function renderMeta(){ const e = cur; E('meta').innerHTML = `<span class="chip">${e.L.name} · station ${e.i+1}</span><span class="chip lv">${LV[e.i]}</span>${done.has(e.id)?'<span>Réussi</span>':''}` }
+function open(id, keepCode){
+  const e = byId(id); if (!e) return;
+  cur = e;
+  const L = e.L, root = E('atelier');
+  root.style.setProperty('--c', `var(${L.col})`); root.style.setProperty('--on', L.on);
+  renderMeta();
+  E('title').textContent = e.title;
+  E('ctx').innerHTML = e.ctx;
+  E('todo').innerHTML = e.todo.map(t => `<li>${t}</li>`).join('');
+  E('learn').innerHTML = e.learn + `<pre>${esc(e.ex)}</pre>`;
+  E('hint').innerHTML = e.hint;
+  E('sol').textContent = e.sol;
+  E('hintBox').classList.remove('on'); E('solBox').classList.remove('on');
+  E('schema').hidden = L.mode !== 'sql';
+  if (L.mode === 'sql') E('schema').innerHTML = SCHEMA_HTML;
+  E('lang').textContent = {html:'HTML',css:'CSS',js:'JavaScript',sql:'SQL'}[L.mode];
+  const fx = L.mode === 'css' || (L.mode === 'js' && e.h);
+  E('fixedWrap').hidden = !fx;
+  if (fx) { E('fixed').textContent = e.h; E('fixedLab').textContent = 'Le HTML de la page (déjà écrit, tu ne le modifies pas)' }
+  if (!keepCode) code.value = getCode(e);
+  E('outWeb').hidden = !(L.mode === 'html' || L.mode === 'css' || (L.mode === 'js' && e.h));
+  E('outLab').textContent = 'Aperçu';
+  E('outCons').hidden = L.mode !== 'js';
+  E('outSql').hidden = L.mode !== 'sql';
+  res.innerHTML = '';
+  if (location.hash !== '#'+id) history.replaceState(null, '', '#'+id);
+  drawProgress();
+  if (L.mode === 'sql') { sqlOut.innerHTML = ''; ensureDb().then(() => run(false)).catch(()=>{}) }
+  else run(false);
+}
+
+/* ---------- runners ---------- */
+const BASE_HTML = `body{font:16px/1.5 system-ui,sans-serif;margin:16px;color:#111;background:#fff}table{border-collapse:collapse}th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}`;
+const GUARD = `<script>document.addEventListener('submit',function(e){e.preventDefault()});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()});<\/script>`;
+const PRE = `<script>window.__logs=[];(function(){function f(v){if(typeof v==='string')return v;try{var s=JSON.stringify(v,null,1);return s===undefined?String(v):s.replace(/\\n\\s*/g,' ')}catch(e){return String(v)}}var L=function(){window.__logs.push({t:[].map.call(arguments,f).join(' ')})};console.log=L;console.info=L;console.warn=L;console.error=function(){window.__logs.push({t:[].map.call(arguments,f).join(' '),e:1})};window.onerror=function(m,s,l){window.__logs.push({t:m,e:1,l:l});return true}})();<\/script>`;
+
+let runId = 0;
+function loadFrame(html){
+  return new Promise(r => { const my = ++runId; frame.onload = () => { if (my === runId) r(frame) }; frame.srcdoc = html });
+}
+function jsErr(m){
+  m = String(m).replace(/^Uncaught\s*/,'');
+  if (/is not defined/.test(m)) return m + ' → ce nom n’existe pas : vérifie l’orthographe (majuscules comprises).';
+  if (/Unexpected token|Unexpected end|missing|Invalid or unexpected/.test(m)) return m + ' → erreur d’écriture : une parenthèse, une accolade ou un guillemet manque peut-être.';
+  if (/is not a function/.test(m)) return m + ' → ce n’est pas une fonction : vérifie le nom.';
+  return m;
+}
+async function runWeb(){
+  const e = cur, m = e.L.mode, src = code.value;
+  let doc, lineOff = 0;
+  if (m === 'html') doc = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>${BASE_HTML}</style><body>${src}${GUARD}`;
+  else if (m === 'css') doc = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>${src}</style><body>${e.h}${GUARD}`;
+  else {
+    const pre = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>${BASE_HTML}</style><body>${e.h||''}${GUARD}${PRE}<script>\n`;
+    lineOff = pre.split('\n').length - 1;
+    doc = pre + src + `\n<\/script>`;
+  }
+  await loadFrame(doc);
+  const w = frame.contentWindow, d = frame.contentDocument;
+  let logs = [];
+  if (m === 'js') {
+    logs = (w.__logs || []).slice();
+    cons.innerHTML = logs.length ? logs.map(l => l.e ? `<div class="e">Erreur${l.l?` ligne ${l.l - lineOff}`:''} : ${esc(jsErr(l.t))}</div>` : `<div>${esc(l.t)}</div>`).join('') : `<div class="m">La console est vide. Utilise console.log(…) pour afficher quelque chose.</div>`;
+  }
+  return {w, d, src, logs: logs.filter(l => !l.e).map(l => l.t), errs: logs.filter(l => l.e)};
+}
+
+/* ---------- SQL ---------- */
+const SCHEMA_HTML = `<h3>Les tables de Studio Kiwi</h3><div class="schema">
+<table><caption>fournisseurs</caption><tbody><tr><td>id</td><td>numéro unique</td></tr><tr><td>nom</td><td>texte</td></tr><tr><td>ville</td><td>texte</td></tr></tbody></table>
+<table><caption>factures</caption><tbody><tr><td>id</td><td>numéro unique</td></tr><tr><td>numero</td><td>texte, ex. F-2026-001</td></tr><tr><td>fournisseur_id</td><td>id du fournisseur</td></tr><tr><td>date_facture</td><td>date</td></tr><tr><td>montant_ht</td><td>nombre, ex. 120.00</td></tr><tr><td>taux_tva</td><td>20 ou 10</td></tr><tr><td>payee</td><td>true ou false</td></tr></tbody></table></div><p class="small" style="margin:10px 0 0">Tes requêtes sont exécutées par un simulateur de PostgreSQL qui tourne dans ton navigateur. La base repart de zéro à chaque exécution.</p>`;
+let dbP = null, db = null, snap = null, P = null;
+const PGM = 'https://cdn.jsdelivr.net/npm/pg-mem@3.0.14/+esm', AST = 'https://cdn.jsdelivr.net/npm/pgsql-ast-parser@12.0.2/+esm';
+function ensureDb(){
+  if (dbP) return dbP;
+  if (cur && cur.L.mode === 'sql') sqlOut.innerHTML = `<div class="load">Chargement de la base de données…</div>`;
+  dbP = (async () => {
+    const [M, A] = await Promise.all([import(PGM), import(AST)]);
+    P = A;
+    const d = M.newDb(), T = M.DataType;
+    const rnd = (x, n) => x == null ? null : Math.round(x * 10 ** n) / 10 ** n;
+    for (const t of [T.float, T.decimal, T.integer]) {
+      d.public.registerFunction({name:'round', args:[t, T.integer], returns:T.float, implementation:rnd});
+      d.public.registerFunction({name:'round', args:[t], returns:T.float, implementation:x => rnd(x, 0)});
+    }
+    d.public.none(SEED);
+    snap = d.backup();
+    db = d;
+    return d;
+  })();
+  dbP.catch(err => { dbP = null; if (cur && cur.L.mode === 'sql') sqlOut.innerHTML = `<div class="msg err">La base de données n'a pas pu démarrer (${esc(err.message||err)}). Recharge la page pour réessayer.</div>` });
+  return dbP;
+}
+/* pg-mem ne connaît pas HAVING : on réécrit la requête en sous-requête équivalente */
+function fixHaving(st){
+  if (!st || st.type !== 'select' || !st.having || st.columns.some(c => c.expr.type === 'ref' && c.expr.name === '*')) return st;
+  const AG = /^(sum|count|avg|min|max)$/i, K = o => JSON.stringify(o), extra = [];
+  const names = st.columns.map(c => c.alias?.name || (c.expr.type === 'ref' ? c.expr.name : c.expr.type === 'call' ? c.expr.function.name : '?column?'));
+  const find = e => { const k = K(e); let i = st.columns.findIndex(c => K(c.expr) === k); if (i >= 0) return '_c'+i; i = extra.findIndex(x => K(x) === k); if (i < 0) { extra.push(e); i = extra.length-1 } return '_x'+i };
+  const sub = n => {
+    if (!n || typeof n !== 'object') return n;
+    if (Array.isArray(n)) return n.map(sub);
+    if (n.type === 'call' && AG.test(n.function.name)) return {type:'ref', name:find(n)};
+    if (n.type === 'ref') return !n.table && names.includes(n.name) && !st.columns.some(c => K(c.expr) === K(n)) ? {type:'ref', name:'_c'+names.indexOf(n.name)} : {type:'ref', name:find(n)};
+    const o = {}; for (const k in n) o[k] = sub(n[k]); return o;
+  };
+  const where = sub(st.having), orderBy = st.orderBy && st.orderBy.map(o => ({...o, by: sub(o.by)}));
+  const inner = {...st, columns: [...st.columns.map((c,i) => ({expr:c.expr, alias:{name:'_c'+i}})), ...extra.map((e,i) => ({expr:e, alias:{name:'_x'+i}}))]};
+  delete inner.having; delete inner.orderBy; delete inner.limit;
+  const out = {type:'select', columns: st.columns.map((c,i) => ({expr:{type:'ref', name:'_c'+i}, alias:{name:names[i]}})), from:[{type:'statement', statement:inner, alias:'_g'}], where};
+  if (orderBy) out.orderBy = orderBy;
+  if (st.limit) out.limit = st.limit;
+  return out;
+}
+const exec = text => P.parse(text).map(st => db.public.query(P.toSql.statement(fixHaving(st))));
+let sqlQ = Promise.resolve();
+function sqlRun(text, verify){ const p = sqlQ.then(() => sqlRun1(text, verify)); sqlQ = p.catch(() => {}); return p }
+async function sqlRun1(text, verify){
+  snap.restore();
+  const out = exec(text);
+  const v = verify ? exec(verify).pop() : null;
+  return {out, v};
+}
+const cell = v => v === null || v === undefined ? 'NULL' : v instanceof Date ? v.toISOString().slice(0,10) : typeof v === 'object' ? JSON.stringify(v) : String(v);
+const key = v => { const s = cell(v); const n = Number(s); return s !== '' && !isNaN(n) && typeof v !== 'boolean' ? String(Math.round(n*100)/100) : s };
+const rowsOf = r => (r.rows || []).map(x => r.fields.map(f => x[f.name]));
+function sqlErr(m){
+  m = String(m);
+  const syn = m.match(/line (\d+) col (\d+)/), tok = m.match(/Unexpected [\w ]*token: "([^"]*)"/);
+  if (syn) return `erreur d’écriture ligne ${syn[1]}, colonne ${syn[2]}${tok ? `, près de « ${tok[1]} »` : ''} → un mot-clé, une virgule, une parenthèse ou une apostrophe est mal placé.`;
+  if (/Unexpected end of input/i.test(m)) return 'la requête s’arrête trop tôt → il manque peut-être la fin (un nom de table, une valeur, une parenthèse).';
+  m = m.split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, '').trim();
+  if (/relation .* does not exist/.test(m)) return m + ' → cette table n’existe pas : vérifie son nom.';
+  if (/column .* does not exist/.test(m)) return m + ' → cette colonne n’existe pas : regarde la liste des colonnes à gauche.';
+  if (/Not supported/i.test(m)) return 'cette syntaxe n’est pas prise en charge par le simulateur PostgreSQL de la page.';
+  if (/must appear in the GROUP BY/.test(m)) return m + ' → chaque colonne du SELECT doit être dans le GROUP BY ou dans une fonction comme SUM ou COUNT.';
+  return m;
+}
+function showTable(r){
+  if (!r) { sqlOut.innerHTML = `<div class="msg">Requête exécutée. Ajoute un SELECT pour voir des données.</div>`; return }
+  const rows = rowsOf(r);
+  sqlOut.innerHTML = `<table><thead><tr>${r.fields.map(f=>`<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map(v=>`<td>${esc(cell(v))}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="msg small">${rows.length} ligne${rows.length>1?'s':''}</div>`;
+}
+async function runSql(){
+  await ensureDb();
+  const e = cur, src = code.value.trim();
+  if (!src.replace(/--.*$/gm,'').trim()) { sqlOut.innerHTML = `<div class="msg">Écris une requête puis clique sur Exécuter.</div>`; return {err:'vide'} }
+  try {
+    const {out, v} = await sqlRun(src, e.verify);
+    const last = [...out].reverse().find(r => r.fields && r.fields.length);
+    showTable(last);
+    return {last, v};
+  } catch (err) {
+    sqlOut.innerHTML = `<div class="msg err">Erreur : ${esc(sqlErr(err.message||err))}</div>`;
+    return {err: err.message||String(err)};
+  }
+}
+async function checkSql(){
+  const e = cur, u = await runSql();
+  if (u.err) return [[false, u.err === 'vide' ? 'Ta requête est vide' : 'Ta requête contient une erreur (voir le résultat)']];
+  const {out, v} = await sqlRun(e.sol, e.verify);
+  const ref = e.verify ? v : [...out].reverse().find(r => r.fields && r.fields.length);
+  const got = e.verify ? u.v : u.last;
+  if (!got) return [[false, 'Ta requête doit se terminer par un SELECT qui affiche un résultat']];
+  const A = rowsOf(got).map(r => r.map(key).join('|')), B = rowsOf(ref).map(r => r.map(key).join('|'));
+  const cols = got.fields.length === ref.fields.length;
+  const same = cols && A.length === B.length && (e.ord ? A.join('\n') === B.join('\n') : [...A].sort().join('\n') === [...B].sort().join('\n'));
+  const sameSet = cols && A.length === B.length && [...A].sort().join('\n') === [...B].sort().join('\n');
+  const list = [];
+  if (e.verify) {
+    list.push([sameSet, 'Les données de la table sont comme attendu (facture ajoutée, F-2026-003 payée)']);
+  } else {
+    list.push([cols, `Le résultat a ${ref.fields.length} colonne${ref.fields.length>1?'s':''}${cols?'':` (toi : ${got.fields.length})`}`]);
+    list.push([A.length === B.length, `Le résultat a ${B.length} ligne${B.length>1?'s':''}${A.length===B.length?'':` (toi : ${A.length})`}`]);
+    list.push([sameSet, 'Les valeurs affichées sont les bonnes']);
+    if (e.ord) list.push([same, 'Les lignes sont dans le bon ordre']);
+  }
+  return list;
+}
+
+/* ---------- run & check ---------- */
+async function run(isCheck){
+  const e = cur; if (!e) return;
+  if (e.L.mode === 'sql') return isCheck ? checkSql() : runSql();
+  const c = await runWeb();
+  if (!isCheck) return;
+  c.$ = s => c.d.querySelector(s); c.$$ = s => [...c.d.querySelectorAll(s)]; c.cs = el => c.w.getComputedStyle(el);
+  const out = e.check(c).map(([f, msg]) => { let ok = false; try { ok = !!f() } catch (x) {} return [ok, msg] });
+  if (e.L.mode === 'js' && c.errs.length) out.unshift([false, 'Ton code s’exécute sans erreur']);
+  return out;
+}
+async function doCheck(){
+  const b = E('bCheck'); b.disabled = true;
+  try {
+    const list = await run(true) || [];
+    const win = list.length && list.every(x => x[0]);
+    const e = cur, nx = e.L.list[e.i+1];
+    if (win) { done.add(e.id); store.set('cc:done', [...done]) }
+    res.innerHTML = `<div class="res${win?' win':''}"><h3>${win ? (nx ? 'Bravo, station réussie !' : `Bravo, tu as terminé la ligne ${e.L.name} !`) : 'Presque… regarde ce qui manque'}</h3><ul>${list.map(([ok,m]) => `<li class="${ok?'y':'n'}"><i>${ok?'✓':'✗'}</i><span>${m}</span></li>`).join('')}</ul>${win ? (nx ? `<button class="btn c" id="bNext">Station suivante : ${esc(nx.title)}</button>` : nextLineBtn(e)) : ''}</div>`;
+    if (win) { renderMeta(); drawProgress() }
+  } finally { b.disabled = false }
+}
+function nextLineBtn(e){
+  const L = LINES[(LINES.indexOf(e.L)+1) % LINES.length];
+  const t = L.list.find(x => !done.has(x.id)) || L.list[0];
+  return `<button class="btn c" id="bNext" data-to="${t.id}">Passer à la ligne ${L.name}</button>`;
+}
+res.addEventListener('click', ev => { const b = ev.target.closest('#bNext'); if (!b) return; open(b.dataset.to || cur.L.list[cur.i+1].id); E('title').scrollIntoView({behavior:'smooth', block:'start'}) });
+
+E('bRun').addEventListener('click', () => { res.innerHTML = ''; run(false) });
+E('bCheck').addEventListener('click', doCheck);
+E('bReset').addEventListener('click', () => { code.value = cur.start; store.del(draftKey(cur.id)); res.innerHTML = ''; run(false) });
+E('bHint').addEventListener('click', () => E('hintBox').classList.toggle('on'));
+E('bSol').addEventListener('click', () => E('solBox').classList.toggle('on'));
+E('bUseSol').addEventListener('click', () => { code.value = cur.sol; store.set(draftKey(cur.id), code.value); run(false); code.focus() });
+let wipeArmed = false;
+E('bWipe').addEventListener('click', ev => {
+  const b = ev.currentTarget;
+  if (!wipeArmed) { wipeArmed = true; b.textContent = 'Sûr ? Clique encore pour tout effacer'; setTimeout(() => { wipeArmed = false; b.textContent = 'Effacer ma progression' }, 4000); return }
+  done = new Set(); store.del('cc:done'); ALL.forEach(e => store.del(draftKey(e.id)));
+  wipeArmed = false; b.textContent = 'Progression effacée'; open(cur.id);
+});
+E('go').addEventListener('click', () => { const e = ALL.find(x => !done.has(x.id)) || ALL[0]; open(e.id); scrollWork() });
+E('home').addEventListener('click', ev => { ev.preventDefault(); scrollTo({top:0}) });
+
+let saveT;
+code.addEventListener('input', () => { clearTimeout(saveT); saveT = setTimeout(() => store.set(draftKey(cur.id), code.value), 300) });
+code.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); res.innerHTML = ''; run(false); return }
+  if (ev.key === 'Tab' && !ev.shiftKey) {
+    ev.preventDefault();
+    const s = code.selectionStart, t = code.selectionEnd;
+    code.setRangeText('  ', s, t, 'end');
+    code.dispatchEvent(new Event('input'));
+  }
+});
+let liveT;
+code.addEventListener('input', () => { if (cur && cur.L.mode !== 'sql' && cur.L.mode !== 'js') { clearTimeout(liveT); liveT = setTimeout(() => run(false), 500) } });
+
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id) && (!cur || cur.id !== id)) open(id) });
+
+/* ---------- start ---------- */
+const start = d => {
+  const h = location.hash.slice(1);
+  const id = (d && byId(d.cur) && d.cur) || (byId(h) && h) || (ALL.find(x => !done.has(x.id)) || ALL[0]).id;
+  open(id);
+  if (d && d.cur === id && typeof d.code === 'string') { code.value = d.code; run(false) }
+};
+window.claude?.hot?.snapshot(() => ({cur: cur && cur.id, code: code.value}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
